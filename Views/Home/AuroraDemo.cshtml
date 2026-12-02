@@ -26,6 +26,9 @@
             position: absolute;
             inset: 0;
             background:
+                radial-gradient(ellipse 46% 58% at 12% 58%, rgba(239, 68, 68, 0.16), transparent 66%),
+                radial-gradient(ellipse 46% 58% at 88% 58%, rgba(96, 165, 250, 0.16), transparent 66%),
+                radial-gradient(ellipse 70% 42% at 50% 108%, rgba(5, 6, 10, 0.5), transparent 70%),
                 linear-gradient(180deg, rgba(5, 6, 10, 0.55) 0%, transparent 28%, transparent 62%, rgba(5, 6, 10, 0.72) 100%);
         }
         .hud { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; padding: 1.1rem 1rem 1rem; }
@@ -42,7 +45,12 @@
             background: rgba(0, 0, 0, 0.45);
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
-        .bar i { display: block; height: 100%; width: 50%; }
+        .bar {
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -6px 12px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .bar i { display: block; height: 100%; width: 50%; transition: width 0.5s cubic-bezier(0.22, 0.8, 0.3, 1); }
         .bar.red i { background: linear-gradient(90deg, #7f1d1d, #ef4444); }
         .bar.blue i { margin-left: auto; background: linear-gradient(90deg, #60a5fa, #1d4ed8); }
         .bar b {
@@ -75,17 +83,28 @@
         }
         .ribbon {
             padding: 0.45rem 0.6rem;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            background: rgba(8, 8, 16, 0.52);
+            box-shadow: inset 3px 0 0 rgba(239, 68, 68, 0.85), 0 8px 20px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
             font-size: 0.82rem;
         }
-        .ribbon.blue { text-align: right; }
+        .ribbon.blue {
+            text-align: right;
+            box-shadow: inset -3px 0 0 rgba(96, 165, 250, 0.9), 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
         .sign { text-align: center; font-size: 1.15rem; text-shadow: 0 2px 10px #000; }
         .timer {
             margin: 0.8rem auto 0;
-            padding: 0.2rem 0.7rem;
+            padding: 0.22rem 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 999px;
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(8, 8, 16, 0.55);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
             font-family: Oswald, sans-serif;
             letter-spacing: 0.12em;
         }
@@ -98,9 +117,13 @@
             width: min(28rem, 100%);
         }
         .log span {
-            padding: 0.18rem 0.7rem;
+            padding: 0.2rem 0.7rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 999px;
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(8, 8, 16, 0.55);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             text-align: center;
             font-size: 0.75rem;
             color: rgba(255, 255, 255, 0.92);
@@ -115,8 +138,12 @@
             transform: translate(-50%, -50%);
             min-width: 12rem;
             padding: 0.75rem 1rem;
-            background: rgba(0, 0, 0, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            background: rgba(8, 8, 16, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             font-family: Oswald, sans-serif;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -139,14 +166,22 @@
             justify-content: center;
         }
         .gifts button {
-            border: 0;
+            border: 1px solid rgba(255, 255, 255, 0.35);
             border-radius: 999px;
             padding: 0.45rem 0.8rem;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
             color: #111;
             font: 600 0.82rem Outfit, sans-serif;
             cursor: pointer;
+            transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
         }
+        .gifts button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.04);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32);
+        }
+        .gifts button:active { transform: translateY(0) scale(0.97); }
         .gifts button.blue { background: #dbeafe; }
         .note { margin-top: 0.55rem; text-align: center; font-size: 0.75rem; color: rgba(255, 255, 255, 0.8); }
         .alisa {
@@ -182,6 +217,12 @@
             display: flex;
             align-items: center;
             gap: 0.35rem;
+            will-change: transform;
+            filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.38));
+            transition: opacity 0.35s ease;
+        }
+        .flyer .who {
+            will-change: transform;
         }
         .squad.b .flyer { flex-direction: row-reverse; }
         .ring {
@@ -191,6 +232,7 @@
             display: grid;
             place-items: center;
             background: conic-gradient(from -90deg, #ef4444 calc(var(--life) * 1%), rgba(255, 255, 255, 0.22) 0);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.34);
         }
         .squad.b .ring { background: conic-gradient(from -90deg, #60a5fa calc(var(--life) * 1%), rgba(255, 255, 255, 0.22) 0); }
         .face {
@@ -200,13 +242,21 @@
             overflow: hidden;
             flex: none;
             background: #111;
-            border: 2px solid #05060a;
+            border: 2px solid rgba(255, 255, 255, 0.88);
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
         }
         .face img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        .flyer.down { opacity: 0.35; }
+        .flyer.down { opacity: 0.35; filter: saturate(0.55) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3)); }
         .flyer b {
+            padding: 0.14rem 0.42rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            background: rgba(5, 6, 10, 0.48);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
             font-size: 0.72rem;
             font-weight: 600;
+            line-height: 1.15;
             text-shadow: 0 1px 6px #000;
         }
         .squad.a.ahead .ring,
@@ -269,8 +319,16 @@
         .hp { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.86); }
         .hp b { font-family: Oswald, sans-serif; font-size: 1.15rem; letter-spacing: 0; margin-left: 0.3rem; color: #fff; }
         .hp.right { text-align: right; }
-        .territory { position: relative; height: 0.85rem; border-radius: 999px; overflow: hidden; background: #1d4ed8; }
-        .territory i { display: block; height: 100%; width: 50%; background: #ef4444; }
+        .territory {
+            position: relative;
+            height: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            overflow: hidden;
+            background: #1d4ed8;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 16px rgba(0, 0, 0, 0.24);
+        }
+        .territory i { display: block; height: 100%; width: 50%; background: linear-gradient(90deg, #991b1b, #ef4444); transition: width 0.5s cubic-bezier(0.22, 0.8, 0.3, 1); }
         .territory em {
             position: absolute; inset: 0; display: grid; place-items: center;
             font-size: 0.58rem; font-style: normal; letter-spacing: 0.14em; text-transform: uppercase;
@@ -278,7 +336,9 @@
         .tag { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
         .bolt {
             position: absolute; z-index: 5; width: 14px; height: 14px; margin: -7px 0 0 -7px;
-            border-radius: 50%; pointer-events: none; background: #fff;
+            border-radius: 50%; pointer-events: none;
+            background: radial-gradient(circle, #fff 0 32%, rgba(255, 255, 255, 0.72) 58%, transparent 72%);
+            will-change: transform;
         }
         .bolt.a { box-shadow: 0 0 0 3px #ef4444, 0 0 18px 6px #ef4444; }
         .bolt.b { box-shadow: 0 0 0 3px #60a5fa, 0 0 18px 6px #60a5fa; }
@@ -303,6 +363,12 @@
             .bar { height: 1.35rem; }
             .bar b { font-size: 0.68rem; }
             .tag { font-size: 0.62rem; }
+        }
+        @@media (prefers-reduced-motion: reduce) {
+            .gifts button,
+            .bar i,
+            .territory i,
+            .flyer { transition: none; }
         }
     </style>
 </head>
@@ -456,9 +522,9 @@
             var dx = (to.left + to.width / 2 - box.left) - x;
             var dy = (to.top + to.height / 2 - box.top) - y;
             var flight = bolt.animate([
-                { transform: "translate(0,0)" },
-                { transform: "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)" }
-            ], { duration: 480, easing: "linear" });
+                { transform: "translate(0,0) scale(0.82)", opacity: 0.9 },
+                { transform: "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) scale(1)", opacity: 1 }
+            ], { duration: 520, easing: "cubic-bezier(0.25, 0.7, 0.3, 1)" });
             flight.onfinish = function () {
                 bolt.remove();
                 var hitPerson = person(foe.dataset.name);
@@ -558,6 +624,7 @@
         }
 
         function drift() {
+            var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             var phone = window.matchMedia("(max-width: 700px)").matches;
             var xLo = 4;
             var xHi = phone ? 74 : 56;
@@ -565,63 +632,104 @@
             var yHi = phone ? 82 : 74;
             var movers = [].map.call(document.querySelectorAll(".flyer"), function (flyer, index) {
                 var angle = Math.random() * Math.PI * 2;
-                var speed = 14 + Math.random() * 6;
+                var speed = (6.5 + Math.random() * 2.5) * (reduced ? 0.35 : 1);
+                var x0 = parseFloat(flyer.style.left) || (10 + index * 8);
+                var y0 = parseFloat(flyer.style.top) || (12 + index * 12);
                 return {
                     el: flyer,
-                    x: parseFloat(flyer.style.left) || (10 + index * 8),
-                    y: parseFloat(flyer.style.top) || (12 + index * 12),
+                    who: flyer.querySelector(".who"),
+                    ring: flyer.querySelector(".ring"),
+                    parent: flyer.parentElement,
+                    x: x0,
+                    y: y0,
+                    x0: x0,
+                    y0: y0,
                     vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed
+                    vy: Math.sin(angle) * speed,
+                    speed: speed,
+                    turn: 0,
+                    turnFor: 0,
+                    phase: Math.random() * Math.PI * 2,
+                    w: 300,
+                    h: 300,
+                    size: 64
                 };
+            });
+            function measure(mover) {
+                mover.w = mover.parent.clientWidth || mover.w;
+                mover.h = mover.parent.clientHeight || mover.h;
+                if (mover.ring) mover.size = mover.ring.offsetWidth || mover.size;
+            }
+            movers.forEach(measure);
+            window.addEventListener("resize", function () {
+                phone = window.matchMedia("(max-width: 700px)").matches;
+                xHi = phone ? 74 : 56;
+                yHi = phone ? 82 : 74;
+                movers.forEach(measure);
             });
             var last = performance.now();
             function step(now) {
-                var dt = Math.min(0.04, (now - last) / 1000);
+                var dt = Math.min(0.033, Math.max(0.001, (now - last) / 1000));
                 last = now;
                 movers.forEach(function (mover) {
                     if (mover.el.classList.contains("down")) return;
-                    mover.vx += (Math.random() - 0.5) * 8 * dt;
-                    mover.vy += (Math.random() - 0.5) * 8 * dt;
-                    var pace = Math.hypot(mover.vx, mover.vy) || 1;
-                    if (pace > 18) {
-                        mover.vx = mover.vx / pace * 18;
-                        mover.vy = mover.vy / pace * 18;
+                    mover.turnFor -= dt;
+                    if (mover.turnFor <= 0) {
+                        mover.turn = (Math.random() - 0.5) * 0.9;
+                        mover.turnFor = 1.4 + Math.random() * 1.8;
                     }
+                    var cos = Math.cos(mover.turn * dt);
+                    var sin = Math.sin(mover.turn * dt);
+                    var vx = mover.vx * cos - mover.vy * sin;
+                    var vy = mover.vx * sin + mover.vy * cos;
+                    var pace = Math.hypot(vx, vy) || 1;
+                    mover.vx = vx / pace * mover.speed;
+                    mover.vy = vy / pace * mover.speed;
                     mover.x += mover.vx * dt;
                     mover.y += mover.vy * dt;
-                    if (mover.x < xLo || mover.x > xHi) {
-                        mover.vx = -mover.vx;
-                        mover.x = Math.max(xLo, Math.min(xHi, mover.x));
-                    }
-                    if (mover.y < yLo || mover.y > yHi) {
-                        mover.vy = -mover.vy;
-                        mover.y = Math.max(yLo, Math.min(yHi, mover.y));
-                    }
+                    if (mover.x < xLo) { mover.x = xLo + (xLo - mover.x); mover.vx = Math.abs(mover.vx); }
+                    if (mover.x > xHi) { mover.x = xHi - (mover.x - xHi); mover.vx = -Math.abs(mover.vx); }
+                    if (mover.y < yLo) { mover.y = yLo + (yLo - mover.y); mover.vy = Math.abs(mover.vy); }
+                    if (mover.y > yHi) { mover.y = yHi - (mover.y - yHi); mover.vy = -Math.abs(mover.vy); }
                 });
                 for (var i = 0; i < movers.length; i++) {
                     for (var j = i + 1; j < movers.length; j++) {
-                        if (movers[i].el.parentElement !== movers[j].el.parentElement) continue;
-                        if (movers[i].el.classList.contains("down") || movers[j].el.classList.contains("down")) continue;
-                        var dx = movers[j].x - movers[i].x;
-                        var dy = movers[j].y - movers[i].y;
-                        if (Math.abs(dx) < 20 && Math.abs(dy) < 18) {
-                            var pushX = dx === 0 ? 0.8 : (dx > 0 ? 0.7 : -0.7);
-                            var pushY = dy === 0 ? 0.5 : (dy > 0 ? 0.45 : -0.45);
-                            movers[i].x -= pushX;
-                            movers[j].x += pushX;
-                            movers[i].y -= pushY;
-                            movers[j].y += pushY;
+                        var one = movers[i];
+                        var two = movers[j];
+                        if (one.parent !== two.parent) continue;
+                        if (one.el.classList.contains("down") || two.el.classList.contains("down")) continue;
+                        var dxPx = (two.x - one.x) / 100 * one.w;
+                        var dyPx = (two.y - one.y) / 100 * one.h;
+                        var min = (one.size + two.size) / 2 + 14;
+                        var dist = Math.hypot(dxPx, dyPx);
+                        if (dist >= min) continue;
+                        if (dist < 0.01) {
+                            dxPx = (j % 2 ? 1 : -1);
+                            dyPx = 0.35;
+                            dist = Math.hypot(dxPx, dyPx);
                         }
+                        var easePx = Math.min(1.1, (min - dist) * 0.045);
+                        var pushX = dxPx / dist * easePx / one.w * 100;
+                        var pushY = dyPx / dist * easePx / one.h * 100;
+                        one.x -= pushX;
+                        two.x += pushX;
+                        one.y -= pushY;
+                        two.y += pushY;
                     }
                 }
                 movers.forEach(function (mover) {
                     mover.x = Math.max(xLo, Math.min(xHi, mover.x));
                     mover.y = Math.max(yLo, Math.min(yHi, mover.y));
-                    mover.el.style.left = mover.x.toFixed(2) + "%";
-                    mover.el.style.top = mover.y.toFixed(2) + "%";
+                    var dx = (mover.x - mover.x0) / 100 * mover.w;
+                    var dy = (mover.y - mover.y0) / 100 * mover.h;
+                    mover.el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
+                    if (mover.who && !reduced) {
+                        var bob = Math.sin(now / 950 + mover.phase) * 3;
+                        mover.who.style.transform = "translate3d(0," + bob.toFixed(2) + "px,0)";
+                    }
                 });
             }
-            setInterval(function () { step(performance.now()); }, 32);
+            setInterval(function () { step(performance.now()); }, 16);
         }
 
         buildCrowd();
