@@ -31,6 +31,49 @@
                 radial-gradient(ellipse 70% 42% at 50% 108%, rgba(5, 6, 10, 0.5), transparent 70%),
                 linear-gradient(180deg, rgba(5, 6, 10, 0.55) 0%, transparent 28%, transparent 62%, rgba(5, 6, 10, 0.72) 100%);
         }
+        .stars {
+            position: absolute;
+            inset: -4%;
+            pointer-events: none;
+            opacity: 0.75;
+            background-image:
+                radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+                radial-gradient(1px 1px at 26% 64%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+                radial-gradient(1.5px 1.5px at 38% 14%, rgba(191, 219, 254, 0.85) 50%, transparent 51%),
+                radial-gradient(1px 1px at 47% 78%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+                radial-gradient(1.5px 1.5px at 58% 30%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+                radial-gradient(1px 1px at 66% 58%, rgba(254, 202, 202, 0.7) 50%, transparent 51%),
+                radial-gradient(1.5px 1.5px at 74% 16%, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+                radial-gradient(1px 1px at 83% 70%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+                radial-gradient(1.5px 1.5px at 91% 38%, rgba(191, 219, 254, 0.8) 50%, transparent 51%),
+                radial-gradient(1px 1px at 6% 82%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+                radial-gradient(1px 1px at 33% 42%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+                radial-gradient(1px 1px at 88% 88%, rgba(255, 255, 255, 0.5) 50%, transparent 51%);
+            animation: star-drift 30s ease-in-out infinite alternate;
+        }
+        .arena {
+            position: absolute;
+            left: 50%;
+            top: 64%;
+            width: min(62%, 560px);
+            aspect-ratio: 2.6;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 52%, rgba(255, 255, 255, 0.07) 68%, rgba(239, 68, 68, 0.12) 82%, rgba(96, 165, 250, 0.12) 96%, transparent 100%);
+            box-shadow: inset 0 0 42px rgba(255, 255, 255, 0.05);
+            animation: arena-pulse 3.8s ease-in-out infinite;
+        }
+        body.is-card .stars { opacity: 0.35; }
+        body.is-card .arena { display: none; }
+        @@keyframes star-drift {
+            from { transform: translate3d(-0.6%, -0.4%, 0); }
+            to { transform: translate3d(0.6%, 0.5%, 0); }
+        }
+        @@keyframes arena-pulse {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 1; }
+        }
         .hud { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; padding: 1.1rem 1rem 1rem; }
         .meters { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.7rem; align-items: center; }
         .meter { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
@@ -226,13 +269,24 @@
         }
         .squad.b .flyer { flex-direction: row-reverse; }
         .ring {
+            position: relative;
             width: 64px;
             height: 64px;
             border-radius: 50%;
             display: grid;
             place-items: center;
             background: conic-gradient(from -90deg, #ef4444 calc(var(--life) * 1%), rgba(255, 255, 255, 0.22) 0);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.34);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.34), 0 0 14px rgba(239, 68, 68, 0.28);
+        }
+        .squad.b .ring { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.34), 0 0 14px rgba(96, 165, 250, 0.3); }
+        .ring::after {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.16), transparent 46%);
+            pointer-events: none;
         }
         .squad.b .ring { background: conic-gradient(from -90deg, #60a5fa calc(var(--life) * 1%), rgba(255, 255, 255, 0.22) 0); }
         .face {
@@ -328,20 +382,65 @@
             background: #1d4ed8;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 16px rgba(0, 0, 0, 0.24);
         }
-        .territory i { display: block; height: 100%; width: 50%; background: linear-gradient(90deg, #991b1b, #ef4444); transition: width 0.5s cubic-bezier(0.22, 0.8, 0.3, 1); }
+        .territory i { position: relative; display: block; height: 100%; width: 50%; background: linear-gradient(90deg, #991b1b, #ef4444); transition: width 0.5s cubic-bezier(0.22, 0.8, 0.3, 1); }
+        .territory i::after {
+            content: "";
+            position: absolute;
+            right: -5px;
+            top: 50%;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 0 12px 3px rgba(255, 255, 255, 0.55);
+        }
         .territory em {
             position: absolute; inset: 0; display: grid; place-items: center;
             font-size: 0.58rem; font-style: normal; letter-spacing: 0.14em; text-transform: uppercase;
         }
         .tag { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
         .bolt {
-            position: absolute; z-index: 5; width: 14px; height: 14px; margin: -7px 0 0 -7px;
-            border-radius: 50%; pointer-events: none;
-            background: radial-gradient(circle, #fff 0 32%, rgba(255, 255, 255, 0.72) 58%, transparent 72%);
-            will-change: transform;
+            position: absolute; z-index: 5; width: 30px; height: 12px; margin: -6px 0 0 -15px;
+            border-radius: 999px; pointer-events: none;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 38%, #fff 82%, #fff 100%);
+            will-change: transform, opacity;
         }
-        .bolt.a { box-shadow: 0 0 0 3px #ef4444, 0 0 18px 6px #ef4444; }
-        .bolt.b { box-shadow: 0 0 0 3px #60a5fa, 0 0 18px 6px #60a5fa; }
+        .bolt.a { box-shadow: -8px 0 18px 2px rgba(239, 68, 68, 0.55), 0 0 14px 3px rgba(239, 68, 68, 0.65); }
+        .bolt.b { box-shadow: -8px 0 18px 2px rgba(96, 165, 250, 0.55), 0 0 14px 3px rgba(96, 165, 250, 0.65); }
+        .bolt.big { width: 42px; height: 16px; margin: -8px 0 0 -21px; }
+        .flash, .burst, .spark-bit, .dmg { position: absolute; z-index: 6; pointer-events: none; }
+        .flash {
+            width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+            background: radial-gradient(circle, #fff 0 18%, rgba(255, 255, 255, 0.5) 42%, transparent 68%);
+        }
+        .burst {
+            width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+        }
+        .burst.a { border-color: rgba(252, 165, 165, 0.95); box-shadow: 0 0 18px rgba(239, 68, 68, 0.65), inset 0 0 14px rgba(239, 68, 68, 0.4); }
+        .burst.b { border-color: rgba(147, 197, 253, 0.95); box-shadow: 0 0 18px rgba(96, 165, 250, 0.65), inset 0 0 14px rgba(96, 165, 250, 0.4); }
+        .spark-bit {
+            width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #fff;
+        }
+        .spark-bit.a { box-shadow: 0 0 8px 2px rgba(239, 68, 68, 0.8); }
+        .spark-bit.b { box-shadow: 0 0 8px 2px rgba(96, 165, 250, 0.8); }
+        .dmg {
+            z-index: 7;
+            transform: translate(-50%, -50%);
+            font-family: Oswald, sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+        }
+        .dmg.a { color: #fecaca; }
+        .dmg.b { color: #bfdbfe; }
+        body.is-card .flash,
+        body.is-card .burst,
+        body.is-card .spark-bit,
+        body.is-card .dmg { display: none; }
         .flyer.hit .face { filter: brightness(2.4); }
         body.is-card .tag, body.is-card .territory em { display: none; }
         body.is-card .fight { margin-top: 0.25rem; }
@@ -369,12 +468,16 @@
             .bar i,
             .territory i,
             .flyer { transition: none; }
+            .stars,
+            .arena { animation: none; }
         }
     </style>
 </head>
 <body>
     <div class="stage">
         <div class="shade"></div>
+        <div class="stars" aria-hidden="true"></div>
+        <div class="arena" aria-hidden="true"></div>
         <div class="crowd" id="crowd"></div>
         <div class="alisa">
             <img src="/images/aurora/alisa-sticker.png" alt="" />
@@ -495,6 +598,15 @@
             return null;
         }
 
+        function fx(kind, team, x, y, stage) {
+            var el = document.createElement("i");
+            el.className = kind + " " + (team === "red" ? "a" : "b");
+            el.style.left = x + "px";
+            el.style.top = y + "px";
+            stage.appendChild(el);
+            return el;
+        }
+
         function shoot(name, team, amount) {
             var flyer = document.querySelector('.flyer[data-name="' + name + '"]');
             if (!flyer || flyer.classList.contains("down")) return;
@@ -513,18 +625,40 @@
             var foeFace = foe.querySelector(".face");
             var to = foeFace.getBoundingClientRect();
             var bolt = document.createElement("i");
-            bolt.className = "bolt " + (team === "red" ? "a" : "b");
+            bolt.className = "bolt " + (team === "red" ? "a" : "b") + (amount >= 14 ? " big" : "");
             var x = from.left + from.width / 2 - box.left;
             var y = from.top + from.height / 2 - box.top;
             bolt.style.left = x + "px";
             bolt.style.top = y + "px";
             stage.appendChild(bolt);
-            var dx = (to.left + to.width / 2 - box.left) - x;
-            var dy = (to.top + to.height / 2 - box.top) - y;
+            var tx = to.left + to.width / 2 - box.left;
+            var ty = to.top + to.height / 2 - box.top;
+            var dx = tx - x;
+            var dy = ty - y;
+            var dist = Math.hypot(dx, dy) || 1;
+            var ux = dx / dist;
+            var uy = dy / dist;
+            var ang = Math.atan2(dy, dx) * 180 / Math.PI;
+            var flash = fx("flash", team, x, y, stage);
+            var flashAnim = flash.animate([
+                { transform: "scale(0.35)", opacity: 0.95 },
+                { transform: "scale(1.45)", opacity: 0 }
+            ], { duration: 230, easing: "ease-out" });
+            flashAnim.onfinish = function () { flash.remove(); };
+            var shooterWho = flyer.querySelector(".who");
+            if (shooterWho) {
+                shooterWho.animate([
+                    { transform: "translate3d(" + (-ux * 6).toFixed(1) + "px," + (-uy * 6).toFixed(1) + "px,0)" },
+                    { transform: "translate3d(0,0,0)" }
+                ], { duration: 280, easing: "cubic-bezier(0.2, 0.9, 0.3, 1)" });
+            }
+            var mx = dx * 0.52;
+            var my = dy * 0.52 - Math.min(26, Math.abs(dx) * 0.08 + 10);
             var flight = bolt.animate([
-                { transform: "translate(0,0) scale(0.82)", opacity: 0.9 },
-                { transform: "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) scale(1)", opacity: 1 }
-            ], { duration: 520, easing: "cubic-bezier(0.25, 0.7, 0.3, 1)" });
+                { transform: "translate(0,0) rotate(" + ang.toFixed(1) + "deg) scale(0.82)", opacity: 0.9 },
+                { transform: "translate(" + mx.toFixed(1) + "px," + my.toFixed(1) + "px) rotate(" + ang.toFixed(1) + "deg) scale(1)", opacity: 1, offset: 0.55 },
+                { transform: "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) rotate(" + ang.toFixed(1) + "deg) scale(1)", opacity: 1 }
+            ], { duration: amount >= 14 ? 560 : 500, easing: "cubic-bezier(0.25, 0.7, 0.3, 1)" });
             flight.onfinish = function () {
                 bolt.remove();
                 var hitPerson = person(foe.dataset.name);
@@ -532,6 +666,38 @@
                 foe.classList.remove("hit");
                 void foe.offsetWidth;
                 foe.classList.add("hit");
+                window.setTimeout(function () { foe.classList.remove("hit"); }, 190);
+                var burst = fx("burst", team, tx, ty, stage);
+                var burstAnim = burst.animate([
+                    { transform: "scale(0.3)", opacity: 0.95 },
+                    { transform: "scale(1.55)", opacity: 0 }
+                ], { duration: 380, easing: "ease-out" });
+                burstAnim.onfinish = function () { burst.remove(); };
+                for (var s = 0; s < 6; s++) {
+                    var spark = fx("spark-bit", team, tx, ty, stage);
+                    var sa = Math.random() * Math.PI * 2;
+                    var sd = 18 + Math.random() * 26;
+                    var sparkAnim = spark.animate([
+                        { transform: "translate(0,0)", opacity: 1 },
+                        { transform: "translate(" + (Math.cos(sa) * sd).toFixed(1) + "px," + (Math.sin(sa) * sd).toFixed(1) + "px)", opacity: 0 }
+                    ], { duration: 340 + Math.random() * 180, easing: "ease-out" });
+                    sparkAnim.onfinish = (function (node) { return function () { node.remove(); }; })(spark);
+                }
+                var dmg = fx("dmg", team, tx, ty - 30, stage);
+                dmg.textContent = "-" + amount;
+                var dmgAnim = dmg.animate([
+                    { transform: "translate(-50%,-50%)", opacity: 0 },
+                    { transform: "translate(-50%,-120%)", opacity: 1, offset: 0.25 },
+                    { transform: "translate(-50%,-210%)", opacity: 0 }
+                ], { duration: 760, easing: "ease-out" });
+                dmgAnim.onfinish = function () { dmg.remove(); };
+                var foeWho = foe.querySelector(".who");
+                if (foeWho) {
+                    foeWho.animate([
+                        { transform: "translate3d(" + (ux * 12).toFixed(1) + "px," + (uy * 12).toFixed(1) + "px,0)" },
+                        { transform: "translate3d(0,0,0)" }
+                    ], { duration: 430, easing: "cubic-bezier(0.18, 1.45, 0.32, 1)" });
+                }
                 if (hitPerson && hitPerson.life <= 0) foe.classList.add("down");
                 paint();
                 var redLeft = viewers.some(function (v) { return v.team === "red" && v.life > 0; });
@@ -724,8 +890,12 @@
                     var dy = (mover.y - mover.y0) / 100 * mover.h;
                     mover.el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
                     if (mover.who && !reduced) {
-                        var bob = Math.sin(now / 950 + mover.phase) * 3;
-                        mover.who.style.transform = "translate3d(0," + bob.toFixed(2) + "px,0)";
+                        if (mover.el.classList.contains("down")) {
+                            mover.who.style.transform = "translate3d(0,6px,0) scale(0.94)";
+                        } else {
+                            var bob = Math.sin(now / 950 + mover.phase) * 3;
+                            mover.who.style.transform = "translate3d(0," + bob.toFixed(2) + "px,0)";
+                        }
                     }
                 });
             }
