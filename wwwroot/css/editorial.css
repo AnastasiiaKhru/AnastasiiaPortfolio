@@ -79,8 +79,67 @@ body.page-skills .page-header {
 
 body.page-projects .page-header {
     box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
     min-height: 100vh;
-    min-height: calc(100dvh + 1.5rem);
+    min-height: 100dvh;
+    padding: calc(var(--navbar-height, 80px) + 1.15rem) 0 2.2rem;
+}
+
+body.page-projects .page-header .container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 0 clamp(1.2rem, 4vw, 2rem);
+    text-align: left;
+}
+
+body.page-projects .page-header__title {
+    max-width: 8.5em !important;
+    margin-bottom: 0.65rem !important;
+    font-size: clamp(3.4rem, 6.6vw, 6.15rem) !important;
+    line-height: 0.92 !important;
+}
+
+body.page-projects .page-header__lead {
+    max-width: 34rem !important;
+    margin: 0 !important;
+    font-size: clamp(1.16rem, 1.55vw, 1.42rem) !important;
+    line-height: 1.42 !important;
+    color: var(--paper) !important;
+    text-align: left;
+}
+
+body.page-projects .page-hero__actions {
+    margin-top: 1.5rem;
+}
+
+body.page-projects .page-hero__actions .gbtn {
+    min-height: 56px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    font-size: 1.05rem;
+}
+
+body.page-projects .page-hero__craft {
+    max-width: 48rem;
+    margin-top: auto;
+    padding-top: 1.75rem;
+}
+
+body.page-projects .page-hero__craft li {
+    padding: 1.05rem 0;
+    font-size: clamp(1.45rem, 2.15vw, 2rem);
 }
 
 body.page-projects .page-header::before,
@@ -92,7 +151,6 @@ body.page-skills .page-header::after {
     display: none;
 }
 
-body.page-projects .page-header .container,
 body.page-resume .page-header .container,
 body.page-skills .page-header .container {
     background: transparent;
@@ -107,7 +165,6 @@ body.page-skills .page-header .container {
     text-align: left;
 }
 
-body.page-projects .page-header__title,
 body.page-resume .page-header__title,
 body.page-skills .page-header__title {
     max-width: 11em !important;
@@ -117,7 +174,6 @@ body.page-skills .page-header__title {
     text-align: left;
 }
 
-body.page-projects .page-header__lead,
 body.page-resume .page-header__lead,
 body.page-skills .page-header__lead {
     max-width: 38rem !important;
