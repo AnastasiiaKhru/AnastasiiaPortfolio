@@ -77,6 +77,12 @@ body.page-skills .page-header {
     text-align: left;
 }
 
+body.page-projects .page-header {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: calc(100dvh + 1.5rem);
+}
+
 body.page-projects .page-header::before,
 body.page-projects .page-header::after,
 body.page-resume .page-header::before,
@@ -259,14 +265,19 @@ body.theme-editorial .contact-showcase {
     box-shadow: none;
 }
 
-body.theme-editorial .page-inner--projects .projects-filter,
 body.theme-editorial .home-stats__filter {
     background: rgba(42, 18, 28, 0.72);
     border: 1px solid rgba(232, 183, 183, 0.22);
     box-shadow: none;
 }
 
-body.theme-editorial .page-inner--projects .filter-btn,
+body.theme-editorial .page-inner--projects .projects-filter {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
 body.theme-editorial .home-stats__filter-btn {
     background: transparent;
     border: 1px solid rgba(182, 143, 151, 0.4);
@@ -274,18 +285,44 @@ body.theme-editorial .home-stats__filter-btn {
     box-shadow: none;
 }
 
-body.theme-editorial .page-inner--projects .filter-btn:hover,
 body.theme-editorial .home-stats__filter-btn:hover {
     border-color: var(--blush);
     box-shadow: none;
 }
 
-body.theme-editorial .page-inner--projects .filter-btn.active,
 body.theme-editorial .home-stats__filter-btn.is-active {
     color: var(--ink);
     background: var(--blush);
     border-color: transparent;
     box-shadow: none;
+}
+
+body.theme-editorial .page-inner--projects .filter-btn {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: inset 1px 0 0 rgba(232, 183, 183, 0.32);
+    color: rgba(252, 243, 238, 0.7);
+    padding: 0.42rem 0 0.42rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.25;
+    text-align: left;
+}
+
+body.theme-editorial .page-inner--projects .filter-btn:hover {
+    background: transparent;
+    border: 0;
+    color: #fcf3ee;
+    box-shadow: inset 2px 0 0 #e8b7b7;
+}
+
+body.theme-editorial .page-inner--projects .filter-btn.active {
+    color: #e8b7b7;
+    background: transparent;
+    border: 0;
+    box-shadow: inset 2px 0 0 #e8b7b7;
 }
 
 .home-stats__knowhow-group[hidden] {
@@ -650,7 +687,6 @@ body.theme-editorial .resume-edu-item h4 {
 
 body.theme-editorial .project-card__desc,
 body.theme-editorial .project-card__meta,
-body.theme-editorial .project-card__num,
 body.theme-editorial .resume-profile__role,
 body.theme-editorial .resume-profile__location,
 body.theme-editorial .resume-contact-list,
@@ -694,6 +730,10 @@ body.theme-editorial .aurora-preview__title {
     font-size: clamp(1.45rem, 2vw, 1.8rem);
     letter-spacing: -0.03em;
     line-height: 1.05;
+}
+
+body.theme-editorial .project-card__status {
+    color: var(--paper) !important;
 }
 
 body.theme-editorial .project-card-modern,

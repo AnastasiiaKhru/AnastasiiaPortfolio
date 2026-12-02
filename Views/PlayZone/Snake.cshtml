@@ -11,9 +11,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-    <title>Snake - PlayZone | Anastasiia Portfolio</title>
+    <title>Snake — PlayZone</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -796,95 +796,72 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/playzone.css" />
 </head>
-<body>
+<body class="pz-snake">
 
 <div class="bg-animation"></div>
 <div class="grid-overlay"></div>
 
 <!-- Navigation -->
-<nav class="game-nav">
-    <a href="/PlayZone" class="game-nav__link"><i class="fas fa-th-large"></i> Games</a>
-    <a href="/PlayZone/Snake" class="game-nav__link game-nav__link--active"><i class="fas fa-gamepad"></i> Snake</a>
-    <a href="/PlayZone/Maze" class="game-nav__link"><i class="fas fa-cube"></i> 3D Maze</a>
+<nav class="game-nav" aria-label="PlayZone">
+    <a href="/PlayZone" class="game-nav__link">Games</a>
+    <a href="/PlayZone/Maze" class="game-nav__link">Labyrinth</a>
+    <a href="/PlayZone/Snake" class="game-nav__link game-nav__link--active">Snake</a>
 </nav>
 
 <!-- Name Dialog -->
 <div class="name-dialog" id="nameDialog">
     <div class="dialog-content">
-        <a href="/PlayZone" class="dialog-back-link">
-            <i class="fas fa-arrow-left"></i> Back to Games
-        </a>
-        <div class="snake-animation">
-            <div class="snake-dot"></div>
-            <div class="snake-dot"></div>
-            <div class="snake-dot"></div>
-            <div class="snake-dot"></div>
-            <div class="snake-dot"></div>
-        </div>
-        <h2 class="dialog-title">Welcome to Snake!</h2>
-        <p class="dialog-subtitle">Enter your name to start playing</p>
+        <a href="/PlayZone" class="dialog-back-link">Return to Games</a>
+        <h2 class="dialog-title">SNAKE</h2>
+        <p class="dialog-subtitle">Eat, grow, and don’t touch the wall or your own tail.</p>
         <div class="input-group">
-            <label class="input-label" for="playerNameInput">Player Name</label>
-            <input type="text" id="playerNameInput" class="name-input" placeholder="e.g. Snake Master" maxlength="20" autocomplete="off" autofocus />
+            <label class="input-label" for="playerNameInput">Name on the board</label>
+            <input type="text" id="playerNameInput" class="name-input" placeholder="Your name" maxlength="20" autocomplete="off" autofocus />
         </div>
-        <button type="button" class="btn-start" id="startBtn">
-            <i class="fas fa-play"></i> Start Game
-        </button>
+        <button type="button" class="btn-start" id="startBtn">Play</button>
     </div>
 </div>
 
 <!-- Game Over Dialog -->
 <div class="game-over-dialog" id="gameOverDialog">
     <div class="game-over-content">
-        <h2 class="game-over-title">Game Over!</h2>
+        <h2 class="game-over-title">OUT</h2>
         <div class="final-score" id="finalScore">0</div>
-        <p class="new-high" id="newHigh">New High Score!</p>
+        <p class="new-high" id="newHigh">New best</p>
         <div class="btn-group">
-            <button type="button" class="btn-restart" id="restartBtn">
-                <i class="fas fa-redo"></i> Play Again
-            </button>
-            <button type="button" class="btn-new-player" id="newPlayerBtn">
-                <i class="fas fa-user"></i> New Player
-            </button>
+            <button type="button" class="btn-restart" id="restartBtn">Play again</button>
+            <button type="button" class="btn-new-player" id="newPlayerBtn">New player</button>
         </div>
-        <a href="/PlayZone" class="back-to-menu">
-            <i class="fas fa-th-large"></i> Back to Games Menu
-        </a>
+        <a href="/PlayZone" class="back-to-menu">Return to Games</a>
     </div>
 </div>
 
 <!-- Main Game -->
 <div class="snake-game">
-    <header class="game-header">
-        <h1 class="game-title">SNAKE</h1>
-    </header>
-
     <div class="game-layout">
         <div class="game-area">
-            <!-- Score HUD -->
-            <div class="score-hud">
-                <div class="score-item">
-                    <span class="score-label">Score</span>
-                    <span class="score-value" id="scoreDisplay">0</span>
-                </div>
-                <div class="score-item score-item--best">
-                    <span class="score-label">Best</span>
-                    <span class="score-value" id="bestDisplay">0</span>
-                </div>
-                <div class="score-item score-item--level">
-                    <span class="score-label">Level</span>
-                    <span class="score-value" id="levelDisplay">1</span>
-                </div>
-                <div class="score-item score-item--combo" id="comboItem" style="display: none;">
-                    <span class="score-label">Combo</span>
-                    <span class="score-value" id="comboDisplay">x2</span>
-                </div>
-            </div>
-
-            <!-- Canvas -->
             <div class="canvas-container">
                 <div class="canvas-inner">
+                    <div class="score-hud">
+                        <div class="score-item">
+                            <span class="score-label">Score</span>
+                            <span class="score-value" id="scoreDisplay">0</span>
+                        </div>
+                        <div class="score-item score-item--best">
+                            <span class="score-label">Best</span>
+                            <span class="score-value" id="bestDisplay">0</span>
+                        </div>
+                        <div class="score-item score-item--level">
+                            <span class="score-label">Level</span>
+                            <span class="score-value" id="levelDisplay">1</span>
+                        </div>
+                        <div class="score-item score-item--combo" id="comboItem" style="display: none;">
+                            <span class="score-label">Combo</span>
+                            <span class="score-value" id="comboDisplay">x2</span>
+                        </div>
+                    </div>
                     <canvas id="gameCanvas"></canvas>
                     <div class="pause-overlay" id="pauseOverlay">
                         <p class="pause-text">PAUSED</p>
@@ -911,7 +888,7 @@
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="leaderboard">
-                <h3 class="leaderboard-title"><i class="fas fa-trophy"></i> Top Players</h3>
+                <h3 class="leaderboard-title">Best</h3>
                 <div class="leaderboard-list" id="leaderboardList">
                     @foreach (var score in displayScores)
                     {
@@ -931,6 +908,8 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    const isCard = location.search.indexOf('card=1') !== -1;
+    if (isCard) document.body.classList.add('is-card');
     // Elements
     const nameDialog = document.getElementById('nameDialog');
     const nameInput = document.getElementById('playerNameInput');
@@ -967,12 +946,13 @@ document.addEventListener('DOMContentLoaded', function() {
     let foodPhase = 0;
     let displayXs = [];
     let displayYs = [];
+    let boardPad = 0;
     let rafId = 0;
     const LERP = 0.25;
 
     // Initialize
     document.getElementById('bestDisplay').textContent = bestScore;
-    setTimeout(() => nameInput.focus(), 300);
+    if (!isCard) setTimeout(() => nameInput.focus(), 300);
 
     // Event listeners
     startBtn.addEventListener('click', startWithName);
@@ -1041,10 +1021,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function resizeCanvas() {
         const container = canvas.parentElement;
-        const size = Math.min(container.clientWidth, 450);
+        const limit = isCard ? Math.min(container.clientWidth, window.innerHeight || container.clientWidth) : container.clientWidth;
+        const size = Math.floor(limit);
+        if (size < 40) return;
         canvas.width = size;
         canvas.height = size;
-        tileSize = size / TILE_COUNT;
+        boardPad = Math.round(size * 0.055);
+        tileSize = (size - boardPad * 2) / TILE_COUNT;
     }
 
     function generateFood() {
@@ -1067,7 +1050,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function spawnParticles(x, y) {
-        const cx = (x + 0.5) * tileSize, cy = (y + 0.5) * tileSize;
+        const spot = cellPx(x, y);
+        const cx = spot.x, cy = spot.y;
         for (let i = 0; i < 10; i++) {
             const a = (i / 10) * Math.PI * 2 + Math.random() * 0.5;
             const v = 2.5 + Math.random() * 2.5;
@@ -1081,13 +1065,35 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function spawnScorePop(x, y, value) {
         scorePops.push({
-            x: (x + 0.5) * tileSize, y: (y + 0.5) * tileSize,
+            x: cellPx(x, y).x, y: cellPx(x, y).y,
             value: '+' + value, life: 1
         });
     }
 
+    function steerCard() {
+        const choices = [
+            { x: dx, y: dy },
+            { x: -dy, y: dx },
+            { x: dy, y: -dx }
+        ];
+        let best = null;
+        choices.forEach((dir) => {
+            const x = snake[0].x + dir.x;
+            const y = snake[0].y + dir.y;
+            if (x < 0 || y < 0 || x >= TILE_COUNT || y >= TILE_COUNT) return;
+            if (snake.some((part) => part.x === x && part.y === y)) return;
+            const dist = Math.abs(food.x - x) + Math.abs(food.y - y);
+            if (!best || dist < best.dist) best = { dir, dist };
+        });
+        if (best) {
+            dx = best.dir.x;
+            dy = best.dir.y;
+        }
+    }
+
     function tick() {
         if (!isRunning || isPaused) return;
+        if (isCard) steerCard();
         foodPhase = (foodPhase + 0.1) % (Math.PI * 2);
 
         const head = { x: snake[0].x + dx, y: snake[0].y + dy };
@@ -1123,7 +1129,9 @@ document.addEventListener('DOMContentLoaded', function() {
             score += pts;
             if (score > bestScore) {
                 bestScore = score;
-                try { localStorage.setItem('playzoneBest', String(bestScore)); } catch(e) {}
+                if (!isCard) {
+                    try { localStorage.setItem('playzoneBest', String(bestScore)); } catch(e) {}
+                }
             }
 
             spawnParticles(food.x, food.y);
@@ -1131,7 +1139,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (navigator.vibrate) navigator.vibrate(15);
             generateFood();
 
-            if (gameSpeed > 50) {
+            if (!isCard && gameSpeed > 50) {
                 gameSpeed -= 4;
                 clearInterval(gameLoop);
                 gameLoop = setInterval(tick, gameSpeed);
@@ -1155,128 +1163,173 @@ document.addEventListener('DOMContentLoaded', function() {
         updateUI();
     }
 
+    function project(gx, gy) {
+        const w = canvas.width, h = canvas.height;
+        const t = Math.max(0, Math.min(1, gy / TILE_COUNT));
+        const horizon = h * 0.34;
+        const near = h;
+        const y = horizon + (near - horizon) * Math.pow(t, 0.88);
+        const span = w * (0.16 + 0.92 * t);
+        return {
+            x: w * 0.5 + (gx / TILE_COUNT - 0.5) * span,
+            y: y,
+            depth: 0.28 + 0.72 * t
+        };
+    }
+
+    function cellPx(gx, gy) {
+        return project(gx + 0.5, gy + 0.5);
+    }
+
     function draw() {
         const w = canvas.width, h = canvas.height;
+        const farL = project(0, 0), farR = project(TILE_COUNT, 0);
+        const nearL = project(0, TILE_COUNT), nearR = project(TILE_COUNT, TILE_COUNT);
 
-        // Background with radial gradient
-        const bg = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, w * 0.8);
-        bg.addColorStop(0, '#040a08');
-        bg.addColorStop(0.5, '#030806');
-        bg.addColorStop(1, '#020504');
-        ctx.fillStyle = bg;
+        ctx.fillStyle = '#070708';
         ctx.fillRect(0, 0, w, h);
 
-        // Grid
-        ctx.strokeStyle = 'rgba(0, 255, 136, 0.04)';
+        ctx.fillStyle = '#101114';
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, farR.y);
+        ctx.lineTo(farR.x, farR.y); ctx.lineTo(farL.x, farL.y); ctx.lineTo(0, farL.y);
+        ctx.closePath();
+        ctx.fill();
+
+        const leftWall = ctx.createLinearGradient(farL.x, 0, 0, 0);
+        leftWall.addColorStop(0, '#2a2c33');
+        leftWall.addColorStop(1, '#08080a');
+        ctx.fillStyle = leftWall;
+        ctx.beginPath();
+        ctx.moveTo(0, farL.y); ctx.lineTo(farL.x, farL.y); ctx.lineTo(nearL.x, nearL.y); ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        const rightWall = ctx.createLinearGradient(farR.x, 0, w, 0);
+        rightWall.addColorStop(0, '#22242a');
+        rightWall.addColorStop(1, '#070708');
+        ctx.fillStyle = rightWall;
+        ctx.beginPath();
+        ctx.moveTo(w, farR.y); ctx.lineTo(farR.x, farR.y); ctx.lineTo(nearR.x, nearR.y); ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+
+        const floorShade = ctx.createLinearGradient(0, farL.y, 0, nearL.y);
+        floorShade.addColorStop(0, '#050506');
+        floorShade.addColorStop(1, '#16181d');
+        ctx.fillStyle = floorShade;
+        ctx.beginPath();
+        ctx.moveTo(farL.x, farL.y); ctx.lineTo(farR.x, farR.y);
+        ctx.lineTo(nearR.x, nearR.y); ctx.lineTo(nearL.x, nearL.y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(farL.x, farL.y); ctx.lineTo(farR.x, farR.y);
+        ctx.lineTo(nearR.x, nearR.y); ctx.lineTo(nearL.x, nearL.y);
+        ctx.closePath();
+        ctx.clip();
+        const spot = ctx.createRadialGradient(w * 0.58, h * 0.58, w * 0.02, w * 0.5, h * 0.62, w * 0.48);
+        spot.addColorStop(0, 'rgba(255, 236, 210, 0.09)');
+        spot.addColorStop(1, 'rgba(255, 236, 210, 0)');
+        ctx.fillStyle = spot;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(farL.x, farL.y); ctx.lineTo(farR.x, farR.y);
+        ctx.lineTo(nearR.x, nearR.y); ctx.lineTo(nearL.x, nearL.y);
+        ctx.closePath();
+        ctx.clip();
+        ctx.strokeStyle = 'rgba(255,255,255,0.07)';
         ctx.lineWidth = 1;
         for (let i = 0; i <= TILE_COUNT; i++) {
-            const p = i * tileSize;
-            ctx.beginPath();
-            ctx.moveTo(p, 0); ctx.lineTo(p, h);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(0, p); ctx.lineTo(w, p);
-            ctx.stroke();
+            const a = project(i, 0), b = project(i, TILE_COUNT);
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            const c = project(0, i), d = project(TILE_COUNT, i);
+            ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
         }
+        ctx.restore();
 
-        // Snake
-        const r = tileSize * 0.42;
-        const bodyGrad = ctx.createLinearGradient(0, 0, w, h);
-        bodyGrad.addColorStop(0, '#00ff88');
-        bodyGrad.addColorStop(0.4, '#22c55e');
-        bodyGrad.addColorStop(0.7, '#16a34a');
-        bodyGrad.addColorStop(1, '#15803d');
-
-        for (let i = snake.length - 1; i >= 0; i--) {
-            const seg = snake[i];
-            const sx = (displayXs[i] ?? seg.x) * tileSize + tileSize / 2;
-            const sy = (displayYs[i] ?? seg.y) * tileSize + tileSize / 2;
-            const isHead = i === 0;
-            const rad = isHead ? r * 1.1 : r - (i % 2) * 1.5;
-
-            ctx.save();
-            ctx.fillStyle = bodyGrad;
-            ctx.shadowColor = 'rgba(0, 255, 136, 0.5)';
-            ctx.shadowBlur = isHead ? 18 : 8;
-            ctx.beginPath();
-            ctx.arc(sx, sy, Math.max(4, rad), 0, Math.PI * 2);
-            ctx.fill();
-            ctx.shadowBlur = 0;
-
-            // Highlight
-            if (rad > 5) {
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
-                ctx.beginPath();
-                ctx.ellipse(sx - rad * 0.3, sy - rad * 0.3, rad * 0.35, rad * 0.2, -0.5, 0, Math.PI * 2);
-                ctx.fill();
-            }
-            ctx.restore();
-        }
-
-        // Eyes
-        if (snake.length > 0) {
-            const seg = snake[0];
-            const sx = (displayXs[0] ?? seg.x) * tileSize + tileSize / 2;
-            const sy = (displayYs[0] ?? seg.y) * tileSize + tileSize / 2;
-            const eyeOff = r * 0.55;
-
-            ctx.fillStyle = '#fff';
-            const ex1 = sx + dy * eyeOff, ey1 = sy - dx * eyeOff;
-            const ex2 = sx - dy * eyeOff, ey2 = sy + dx * eyeOff;
-
-            ctx.beginPath();
-            ctx.arc(ex1, ey1, r * 0.25, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(ex2, ey2, r * 0.25, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#030806';
-            ctx.beginPath();
-            ctx.arc(ex1 + dx * 2, ey1 + dy * 2, r * 0.12, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(ex2 + dx * 2, ey2 + dy * 2, r * 0.12, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        // Food
-        const fx = (food.x + 0.5) * tileSize, fy = (food.y + 0.5) * tileSize;
-        const pulse = 1 + 0.08 * Math.sin(foodPhase);
-        const fr = (tileSize / 2.3) * pulse;
-
-        const foodGrad = ctx.createRadialGradient(fx - fr * 0.3, fy - fr * 0.4, 0, fx, fy, fr);
-        foodGrad.addColorStop(0, '#fca5a5');
-        foodGrad.addColorStop(0.3, '#ef4444');
-        foodGrad.addColorStop(0.7, '#dc2626');
-        foodGrad.addColorStop(1, '#b91c1c');
-
-        ctx.fillStyle = foodGrad;
-        ctx.shadowColor = 'rgba(239, 68, 68, 0.6)';
-        ctx.shadowBlur = 15;
+        ctx.save();
+        ctx.shadowColor = 'rgba(225, 6, 0, 0.9)';
+        ctx.shadowBlur = 16;
+        ctx.strokeStyle = '#e10600';
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(fx, fy, fr, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-
-        // Food highlight
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
-        ctx.beginPath();
-        ctx.ellipse(fx - fr * 0.35, fy - fr * 0.3, fr * 0.25, fr * 0.15, -0.4, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Food stem
-        ctx.strokeStyle = '#22c55e';
-        ctx.lineWidth = Math.max(1.5, fr * 0.12);
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(fx, fy - fr * 0.85);
-        ctx.quadraticCurveTo(fx + fr * 0.4, fy - fr * 1.2, fx + fr * 0.6, fy - fr * 0.9);
+        ctx.moveTo(farL.x, farL.y);
+        ctx.lineTo(nearL.x, nearL.y);
         ctx.stroke();
+        ctx.restore();
 
-        // Particles
+        const pts = snake.map(function (seg, i) {
+            const p = cellPx(displayXs[i] ?? seg.x, displayYs[i] ?? seg.y);
+            const cell = (w * (0.16 + 0.92 * Math.max(0, Math.min(1, ((displayYs[i] ?? seg.y) + 0.5) / TILE_COUNT)))) / TILE_COUNT;
+            p.r = cell * (i === 0 ? 0.42 : 0.36);
+            return p;
+        });
+        ctx.fillStyle = '#efeae0';
+        for (let i = pts.length - 1; i > 0; i--) {
+            const a = pts[i], b = pts[i - 1];
+            const ang = Math.atan2(b.y - a.y, b.x - a.x);
+            const nx = Math.sin(ang), ny = -Math.cos(ang);
+            ctx.beginPath();
+            ctx.moveTo(a.x + nx * a.r, a.y + ny * a.r);
+            ctx.lineTo(b.x + nx * b.r, b.y + ny * b.r);
+            ctx.lineTo(b.x - nx * b.r, b.y - ny * b.r);
+            ctx.lineTo(a.x - nx * a.r, a.y - ny * a.r);
+            ctx.closePath();
+            ctx.fill();
+        }
+        for (let i = pts.length - 1; i >= 0; i--) {
+            const p = pts[i];
+            const radius = p.r;
+            const body = ctx.createRadialGradient(p.x - radius * 0.35, p.y - radius * 0.45, radius * 0.05, p.x, p.y, radius);
+            body.addColorStop(0, '#fffaf3');
+            body.addColorStop(1, '#d5cec2');
+            ctx.fillStyle = body;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(90, 82, 72, 0.35)';
+            ctx.lineWidth = Math.max(1, radius * 0.08);
+            ctx.stroke();
+        }
+        if (pts.length) {
+            const head = pts[0];
+            const radius = head.r;
+            const eye = Math.max(1, radius * 0.16);
+            const spread = radius * 0.38;
+            const ahead = radius * 0.35;
+            ctx.fillStyle = '#1c1a17';
+            ctx.beginPath();
+            ctx.arc(head.x + dx * ahead - dy * spread, head.y + dy * ahead + dx * spread, eye, 0, Math.PI * 2);
+            ctx.arc(head.x + dx * ahead + dy * spread, head.y + dy * ahead - dx * spread, eye, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        const bite = cellPx(food.x, food.y);
+        const fr = tileSize * 0.22 * bite.depth;
+        const glow = ctx.createRadialGradient(bite.x, bite.y, fr * 0.2, bite.x, bite.y, fr * 5);
+        glow.addColorStop(0, 'rgba(225, 6, 0, 0.85)');
+        glow.addColorStop(1, 'rgba(225, 6, 0, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(bite.x, bite.y, fr * 5, 0, Math.PI * 2);
+        ctx.fill();
+        const orb = ctx.createRadialGradient(bite.x - fr * 0.3, bite.y - fr * 0.35, fr * 0.1, bite.x, bite.y, fr);
+        orb.addColorStop(0, '#ffd0c8');
+        orb.addColorStop(0.4, '#e10600');
+        orb.addColorStop(1, '#6e0400');
+        ctx.fillStyle = orb;
+        ctx.beginPath();
+        ctx.arc(bite.x, bite.y, fr, 0, Math.PI * 2);
+        ctx.fill();
+
         particles.forEach(p => {
-            ctx.fillStyle = `rgba(0, 255, 136, ${p.life})`;
+            ctx.fillStyle = `rgba(243, 240, 232, ${p.life})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
             ctx.fill();
@@ -1292,6 +1345,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function gameOver() {
+        if (isCard) {
+            clearInterval(gameLoop);
+            initGame();
+            return;
+        }
         isRunning = false;
         clearInterval(gameLoop);
 
@@ -1411,6 +1469,8 @@ document.addEventListener('DOMContentLoaded', function() {
         resizeCanvas();
         if (isRunning) draw();
     });
+
+    if (isCard) initGame();
 });
 </script>
 

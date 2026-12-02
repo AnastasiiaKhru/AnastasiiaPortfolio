@@ -10,9 +10,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>ESCAPE - Horror Maze</title>
+    <title>Labyrinth — PlayZone</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -23,6 +23,7 @@
             background: #000;
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             color: #f1f5f9;
+            touch-action: none;
         }
 
         /* Game Nav */
@@ -75,6 +76,7 @@
             width: 100%;
             height: 100%;
             z-index: 1;
+            touch-action: none;
         }
 
         /* HORROR EFFECTS OVERLAY */
@@ -400,6 +402,7 @@
             border: 2px solid rgba(139, 0, 0, 0.5);
             border-radius: 50%;
             position: relative;
+            touch-action: none;
         }
 
         .joystick-knob {
@@ -702,8 +705,9 @@
 
         /* FormatTime helper - done in JavaScript */
     </style>
+    <link rel="stylesheet" href="/css/playzone.css" />
 </head>
-<body>
+<body class="pz-maze">
 
 <!-- Horror overlay effects -->
 <div class="horror-overlay">
@@ -722,11 +726,11 @@
 </div>
 
 <!-- Navigation -->
-<div class="game-nav">
-    <a href="/PlayZone" class="game-nav__link"><i class="fas fa-th-large"></i> Games</a>
-    <a href="/PlayZone/Snake" class="game-nav__link"><i class="fas fa-gamepad"></i> Snake</a>
-    <a href="/PlayZone/Maze" class="game-nav__link game-nav__link--active"><i class="fas fa-ghost"></i> Horror Maze</a>
-</div>
+<nav class="game-nav" aria-label="PlayZone">
+    <a href="/PlayZone" class="game-nav__link">Games</a>
+    <a href="/PlayZone/Maze" class="game-nav__link game-nav__link--active">Labyrinth</a>
+    <a href="/PlayZone/Snake" class="game-nav__link">Snake</a>
+</nav>
 
 <!-- Game container -->
 <div id="game-container"></div>
@@ -734,9 +738,9 @@
 <!-- HUD -->
 <div class="hud" id="hud" style="display: none;">
     <div class="hud-item">
-        <i class="fas fa-skull"></i>
         <span class="hud-timer" id="timer">00:00</span>
     </div>
+    <button type="button" class="hud-pause" id="pauseBtn">Pause</button>
 </div>
 
 <!-- Minimap -->
@@ -747,12 +751,11 @@
 <!-- Crosshair -->
 <div class="crosshair" id="crosshair" style="display: none;">
     <svg viewBox="0 0 40 40">
-        <circle cx="20" cy="20" r="18" fill="none" stroke="#8b0000" stroke-width="1" opacity="0.5"/>
-        <line x1="20" y1="5" x2="20" y2="15" stroke="#ff0000" stroke-width="2"/>
-        <line x1="20" y1="25" x2="20" y2="35" stroke="#ff0000" stroke-width="2"/>
-        <line x1="5" y1="20" x2="15" y2="20" stroke="#ff0000" stroke-width="2"/>
-        <line x1="25" y1="20" x2="35" y2="20" stroke="#ff0000" stroke-width="2"/>
-        <circle cx="20" cy="20" r="3" fill="#ff0000"/>
+        <line x1="20" y1="8" x2="20" y2="16" stroke="#f3f0e8" stroke-width="1.5"/>
+        <line x1="20" y1="24" x2="20" y2="32" stroke="#f3f0e8" stroke-width="1.5"/>
+        <line x1="8" y1="20" x2="16" y2="20" stroke="#f3f0e8" stroke-width="1.5"/>
+        <line x1="24" y1="20" x2="32" y2="20" stroke="#f3f0e8" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="1.5" fill="#e10600"/>
     </svg>
 </div>
 
@@ -761,35 +764,33 @@
     <div class="joystick-base" id="joystickBase">
         <div class="joystick-knob" id="joystickKnob"></div>
     </div>
+    <p class="stick-label">Drag to walk · swipe to look</p>
 </div>
+
+<button type="button" class="look-hint" id="lookHint" hidden>Click to look</button>
 
 <!-- Instructions -->
 <div class="instructions" id="instructions" style="display: none;">
-    <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> to move • Mouse to look • Find the exit... if you can
+    <kbd>W</kbd> walk · <kbd>←</kbd><kbd>→</kbd> turn · hold click to walk · <kbd>P</kbd> pause
 </div>
 
 <!-- START DIALOG -->
 <div class="start-dialog" id="startDialog">
     <div class="start-content">
-        <a href="/PlayZone" class="return-to-games" style="position:absolute;top:1rem;left:1rem;">
-            <i class="fas fa-arrow-left"></i> Return to Games
+        <a href="/PlayZone" class="return-to-games">
+            Return to Games
         </a>
-        <div class="horror-icon"><i class="fas fa-skull-crossbones"></i></div>
-        <h1 class="start-title">ESCAPE</h1>
-        <p class="start-subtitle">Can you find your way out... alive?</p>
-        <div class="warning-text">
-            <i class="fas fa-exclamation-triangle"></i> 
-            Warning: Contains flashing lights and horror elements
-        </div>
+        <h1 class="start-title">LABYRINTH</h1>
+        <p class="start-subtitle">First person. One exit. Your time is the score.</p>
         <div class="input-group">
-            <label class="input-label">Enter your name, victim...</label>
-            <input type="text" id="playerNameInput" class="name-input" placeholder="Your last name..." maxlength="20" autocomplete="off" />
+            <label class="input-label" for="playerNameInput">Name on the board</label>
+            <input type="text" id="playerNameInput" class="name-input" placeholder="Your name" maxlength="20" autocomplete="off" />
         </div>
         <button class="btn-start" id="startBtn">
-            <i class="fas fa-door-open"></i> Enter the Darkness
+            Enter
         </button>
         <div class="leaderboard-mini">
-            <h4><i class="fas fa-trophy"></i> Survivors</h4>
+            <h4>Fastest</h4>
             @foreach (var score in topScores.Take(5))
             {
                 <div class="leader-row">
@@ -801,32 +802,39 @@
     </div>
 </div>
 
+<div class="pause-screen" id="pauseScreen">
+    <h2>PAUSED</h2>
+    <p>P or Esc to resume</p>
+    <button type="button" class="btn-start" id="resumeBtn">Resume</button>
+</div>
+
 <!-- WIN DIALOG -->
 <div class="win-dialog" id="winDialog">
     <div class="win-content">
-        <h2 class="win-title">YOU ESCAPED!</h2>
-        <p style="color: #66aa66;">You survived the nightmare...</p>
+        <h2 class="win-title">CLEAR</h2>
+        <p style="color: #9c978d;">Time on the clock</p>
         <div class="win-time" id="winTime">00:00</div>
-        <div class="leaderboard-mini" id="winLeaderboard" style="border-color: rgba(0, 139, 0, 0.3);">
-            <h4 style="color: #446644;"><i class="fas fa-trophy"></i> Survivors</h4>
+        <div class="leaderboard-mini" id="winLeaderboard">
+            <h4>Fastest</h4>
         </div>
         <button class="btn-play-again" id="playAgainBtn">
-            <i class="fas fa-redo"></i> Face Your Fears Again
+            Run it again
         </button>
-        <a href="/PlayZone" class="return-to-games">
-            <i class="fas fa-th-large"></i> Return to Games
-        </a>
+        <a href="/PlayZone" class="return-to-games">Return to Games</a>
     </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+    const isCard = location.search.indexOf("card=1") !== -1;
+    if (isCard) document.body.classList.add("is-card");
     // === CONFIG ===
     const MAZE_SIZE = 10;
     const CELL_SIZE = 4;
-    const WALL_HEIGHT = 3.5;
-    const PLAYER_HEIGHT = 1.6;
-    const MOVE_SPEED = 0.12;
+    const WALL_HEIGHT = 4.2;
+    const PLAYER_HEIGHT = 1.45;
+    const MOVE_SPEED = 3.6;
+    const TURN_SPEED = 1.7;
     const LOOK_SPEED = 0.002;
     const COLLISION_RADIUS = 0.05; // Tiny for maximum corridor navigation
 
@@ -841,14 +849,17 @@
     let goalMesh, goalLight;
     let playerLight, playerLight2, flickerLight;
     let animationTime = 0;
-    let playerX = CELL_SIZE / 2;
-    let playerZ = CELL_SIZE / 2;
+    let playerX = 0;
+    let playerZ = 0;
     let yaw = 0;
     let pitch = 0;
-    let keys = { w: false, a: false, s: false, d: false, up: false, down: false, left: false, right: false };
+    let keys = { w: false, a: false, s: false, d: false, up: false, down: false, left: false, right: false, turnL: false, turnR: false, mouse: false };
+    let lastFrame = 0;
     let joystickActive = false;
     let joystickDx = 0;
     let joystickDy = 0;
+    let paused = false;
+    let pauseStarted = 0;
     let horrorEffectsInterval;
     let lastGlitchTime = 0;
 
@@ -973,45 +984,7 @@
     }
 
     function startHorrorEffects() {
-        // Initialize audio on game start
-        if (!audioContext) initAudio();
-
-        horrorEffectsInterval = setInterval(() => {
-            if (!gameRunning) return;
-            const now = Date.now();
-            
-            // Random glitch every 4-10 seconds
-            if (now - lastGlitchTime > 4000 + Math.random() * 6000) {
-                triggerGlitch();
-                lastGlitchTime = now;
-                
-                // 35% chance of jumpscare with glitch
-                if (Math.random() < 0.35) {
-                    setTimeout(triggerJumpscare, 100);
-                }
-                // 45% chance of distortion
-                if (Math.random() < 0.45) {
-                    triggerDistortion();
-                }
-            }
-
-            // Random shadow figure every 12-25 seconds
-            if (now - lastShadowTime > 12000 + Math.random() * 13000) {
-                triggerShadowFigure();
-                lastShadowTime = now;
-            }
-
-            // Random red flash (5% chance per second)
-            if (Math.random() < 0.05) {
-                triggerRedFlash();
-            }
-
-            // Ambient scary sounds every 6-12 seconds
-            if (now - lastAmbientTime > 6000 + Math.random() * 6000) {
-                playScarySound('ambient');
-                lastAmbientTime = now;
-            }
-        }, 1000);
+        return;
     }
 
     function stopHorrorEffects() {
@@ -1021,39 +994,37 @@
     // === THREE.JS SETUP ===
     function initThree() {
         scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x120808);
-        scene.fog = new THREE.FogExp2(0x0a0000, 0.025); // Red fog - lighter for visibility
+        scene.background = new THREE.Color(0x050505);
+        scene.fog = new THREE.FogExp2(0x050505, 0.048);
 
-        camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 48);
         camera.position.y = PLAYER_HEIGHT;
 
-        renderer = new THREE.WebGLRenderer({ antialias: true });
+        const compact = window.innerWidth < 900;
+        renderer = new THREE.WebGLRenderer({ antialias: !compact, powerPreference: 'high-performance' });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.shadowMap.enabled = true;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.25 : 1.75));
+        renderer.shadowMap.enabled = !compact;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.8; // Brighter for better visibility
+        renderer.toneMappingExposure = 0.88;
         document.getElementById('game-container').appendChild(renderer.domElement);
 
-        // Ambient light - visible walls and corridors
-        const ambient = new THREE.AmbientLight(0x442222, 0.8);
+        const ambient = new THREE.AmbientLight(0x1a1612, 0.22);
         scene.add(ambient);
 
-        // Player flashlight (flickering) - brighter and wider
-        playerLight = new THREE.SpotLight(0xffccaa, 4.5, CELL_SIZE * 12, Math.PI / 3, 0.2, 1.2);
-        playerLight.castShadow = true;
+        playerLight = new THREE.SpotLight(0xfff1d8, 6.5, 14, 0.78, 0.45, 1);
+        playerLight.castShadow = !compact;
         playerLight.shadow.mapSize.width = 512;
         playerLight.shadow.mapSize.height = 512;
         scene.add(playerLight);
         scene.add(playerLight.target);
 
-        // Flicker light (random)
-        flickerLight = new THREE.PointLight(0xff2200, 0, CELL_SIZE * 2);
+        flickerLight = new THREE.SpotLight(0xffd7a4, 5.5, 7, 0.85, 0.7, 1);
         scene.add(flickerLight);
+        scene.add(flickerLight.target);
 
-        // Secondary eerie glow - brighter for visibility
-        playerLight2 = new THREE.PointLight(0x884444, 1.5, CELL_SIZE * 6);
+        playerLight2 = new THREE.PointLight(0xfff6ea, 0.28, CELL_SIZE * 2.2);
         playerLight2.position.set(0, PLAYER_HEIGHT - 0.5, 0);
         scene.add(playerLight2);
 
@@ -1122,93 +1093,71 @@
     }
 
     // === HORROR TEXTURES ===
+    function noiseFill(ctx, size, base, spread) {
+        const img = ctx.getImageData(0, 0, size, size);
+        const d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+            const n = (Math.random() - 0.5) * spread;
+            const v = base + n;
+            d[i] = v;
+            d[i + 1] = v;
+            d[i + 2] = v;
+        }
+        ctx.putImageData(img, 0, 0);
+    }
+
     function createWallTexture() {
+        const size = 512;
         const canvas = document.createElement('canvas');
-        canvas.width = 256;
-        canvas.height = 256;
+        canvas.width = size;
+        canvas.height = size;
         const ctx = canvas.getContext('2d');
-
-        // Dark bloody wall
-        ctx.fillStyle = '#0a0505';
-        ctx.fillRect(0, 0, 256, 256);
-
-        // Blood stains
-        ctx.fillStyle = 'rgba(80, 0, 0, 0.3)';
-        for (let i = 0; i < 8; i++) {
+        ctx.fillStyle = '#1a1a1c';
+        ctx.fillRect(0, 0, size, size);
+        noiseFill(ctx, size, 34, 14);
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
+        ctx.lineWidth = 3;
+        for (let x = 0; x < size; x += 128) {
             ctx.beginPath();
-            ctx.arc(Math.random() * 256, Math.random() * 256, 10 + Math.random() * 30, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        // Scratches
-        ctx.strokeStyle = 'rgba(40, 0, 0, 0.5)';
-        ctx.lineWidth = 2;
-        for (let i = 0; i < 5; i++) {
-            ctx.beginPath();
-            const x = Math.random() * 256;
-            ctx.moveTo(x, Math.random() * 100);
-            ctx.lineTo(x + (Math.random() - 0.5) * 50, 256);
+            ctx.moveTo(x + (Math.random() * 6 - 3), 0);
+            ctx.lineTo(x + (Math.random() * 6 - 3), size);
             ctx.stroke();
         }
-
-        // Cracks
-        ctx.strokeStyle = 'rgba(20, 0, 0, 0.8)';
-        ctx.lineWidth = 1;
-        for (let i = 0; i < 10; i++) {
-            ctx.beginPath();
-            const startX = Math.random() * 256;
-            const startY = Math.random() * 256;
-            ctx.moveTo(startX, startY);
-            for (let j = 0; j < 5; j++) {
-                ctx.lineTo(startX + (Math.random() - 0.5) * 60, startY + j * 20 + Math.random() * 20);
-            }
-            ctx.stroke();
-        }
-
-        // Creepy symbols occasionally
-        if (Math.random() < 0.3) {
-            ctx.fillStyle = 'rgba(100, 0, 0, 0.4)';
-            ctx.font = '48px serif';
-            ctx.fillText(['⛧', '☠', '✞', '◯'][Math.floor(Math.random() * 4)], 80 + Math.random() * 80, 150);
-        }
-
         const texture = new THREE.CanvasTexture(canvas);
         texture.wrapS = THREE.RepeatWrapping;
         texture.wrapT = THREE.RepeatWrapping;
-        texture.repeat.set(1, 1);
+        texture.repeat.set(3, 3);
         return texture;
     }
 
     function createFloorTexture() {
+        const size = 512;
         const canvas = document.createElement('canvas');
-        canvas.width = 256;
-        canvas.height = 256;
+        canvas.width = size;
+        canvas.height = size;
         const ctx = canvas.getContext('2d');
-
-        // Dark dirty floor
-        ctx.fillStyle = '#050303';
-        ctx.fillRect(0, 0, 256, 256);
-
-        // Dirt and grime
-        for (let i = 0; i < 100; i++) {
-            ctx.fillStyle = `rgba(${20 + Math.random() * 20}, ${Math.random() * 10}, ${Math.random() * 10}, ${0.1 + Math.random() * 0.2})`;
+        ctx.fillStyle = '#0b0b0d';
+        ctx.fillRect(0, 0, size, size);
+        noiseFill(ctx, size, 12, 8);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.075)';
+        ctx.lineWidth = 2;
+        const step = 64;
+        for (let i = 0; i <= size; i += step) {
             ctx.beginPath();
-            ctx.arc(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 8, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        // Blood puddles
-        ctx.fillStyle = 'rgba(60, 0, 0, 0.4)';
-        for (let i = 0; i < 3; i++) {
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i, size);
+            ctx.stroke();
             ctx.beginPath();
-            ctx.ellipse(Math.random() * 256, Math.random() * 256, 20 + Math.random() * 40, 10 + Math.random() * 20, Math.random() * Math.PI, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.moveTo(0, i);
+            ctx.lineTo(size, i);
+            ctx.stroke();
         }
-
         const texture = new THREE.CanvasTexture(canvas);
         texture.wrapS = THREE.RepeatWrapping;
         texture.wrapT = THREE.RepeatWrapping;
-        texture.repeat.set(MAZE_SIZE, MAZE_SIZE);
+        const floorSpan = MAZE_SIZE * CELL_SIZE + CELL_SIZE;
+        const repeat = floorSpan / 4;
+        texture.repeat.set(repeat, repeat);
         return texture;
     }
 
@@ -1230,10 +1179,9 @@
         const floorGeo = new THREE.PlaneGeometry(MAZE_SIZE * CELL_SIZE + CELL_SIZE, MAZE_SIZE * CELL_SIZE + CELL_SIZE);
         const floorMat = new THREE.MeshStandardMaterial({ 
             map: floorTexture,
-            roughness: 0.85,
-            metalness: 0.1,
-            emissive: 0x110505,
-            emissiveIntensity: 0.1
+            color: 0xffffff,
+            roughness: 0.82,
+            metalness: 0.04
         });
         const floor = new THREE.Mesh(floorGeo, floorMat);
         floor.rotation.x = -Math.PI / 2;
@@ -1244,8 +1192,9 @@
         // Ceiling (dark, oppressive)
         const ceilingGeo = new THREE.PlaneGeometry(MAZE_SIZE * CELL_SIZE + CELL_SIZE, MAZE_SIZE * CELL_SIZE + CELL_SIZE);
         const ceilingMat = new THREE.MeshStandardMaterial({ 
-            color: 0x020101,
-            roughness: 1,
+            map: wallTexture,
+            color: 0xffffff,
+            roughness: 0.96,
             metalness: 0
         });
         const ceiling = new THREE.Mesh(ceilingGeo, ceilingMat);
@@ -1256,10 +1205,9 @@
         // Wall material - clearly visible corridors
         const wallMat = new THREE.MeshStandardMaterial({ 
             map: wallTexture,
-            roughness: 0.8,
-            metalness: 0.2,
-            emissive: 0x331111,
-            emissiveIntensity: 0.35
+            color: 0xffffff,
+            roughness: 0.94,
+            metalness: 0.02
         });
 
         // Build walls
@@ -1269,10 +1217,10 @@
                 const cx = x * CELL_SIZE;
                 const cz = y * CELL_SIZE;
 
-                if (cell.walls.top) addWall(cx, cz - CELL_SIZE / 2, CELL_SIZE, 0, wallMat);
-                if (cell.walls.bottom) addWall(cx, cz + CELL_SIZE / 2, CELL_SIZE, 0, wallMat);
-                if (cell.walls.left) addWall(cx - CELL_SIZE / 2, cz, CELL_SIZE, Math.PI / 2, wallMat);
-                if (cell.walls.right) addWall(cx + CELL_SIZE / 2, cz, CELL_SIZE, Math.PI / 2, wallMat);
+                if (cell.walls.top) addWall(cx, cz - CELL_SIZE / 2, CELL_SIZE, 0, wallMat, cx, cz);
+                if (cell.walls.bottom) addWall(cx, cz + CELL_SIZE / 2, CELL_SIZE, 0, wallMat, cx, cz);
+                if (cell.walls.left) addWall(cx - CELL_SIZE / 2, cz, CELL_SIZE, Math.PI / 2, wallMat, cx, cz);
+                if (cell.walls.right) addWall(cx + CELL_SIZE / 2, cz, CELL_SIZE, Math.PI / 2, wallMat, cx, cz);
             }
         }
 
@@ -1280,107 +1228,155 @@
         goalPosition = { x: (MAZE_SIZE - 1) * CELL_SIZE, z: (MAZE_SIZE - 1) * CELL_SIZE };
         
         // Create creepy exit door
-        const doorGeo = new THREE.BoxGeometry(0.1, WALL_HEIGHT * 0.8, CELL_SIZE * 0.6);
+        const doorGeo = new THREE.SphereGeometry(0.11, 20, 16);
         const doorMat = new THREE.MeshStandardMaterial({ 
-            color: 0x001100,
-            emissive: 0x003300,
-            emissiveIntensity: 0.5,
-            transparent: true,
-            opacity: 0.8
+            color: 0xff2a18,
+            emissive: 0xff1200,
+            emissiveIntensity: 6,
+            roughness: 0.25
         });
         goalMesh = new THREE.Mesh(doorGeo, doorMat);
-        goalMesh.position.set(goalPosition.x, WALL_HEIGHT * 0.4, goalPosition.z);
+        goalMesh.position.set(goalPosition.x, 1.15, goalPosition.z);
         scene.add(goalMesh);
 
-        // Exit light (green, salvation)
-        goalLight = new THREE.PointLight(0x00ff00, 1, CELL_SIZE * 3);
-        goalLight.position.set(goalPosition.x, WALL_HEIGHT * 0.5, goalPosition.z);
+        goalLight = new THREE.PointLight(0xff2208, 1.8, CELL_SIZE * 2.4);
+        goalLight.position.set(goalPosition.x, 1.15, goalPosition.z);
         scene.add(goalLight);
 
-        // Reset player position
-        playerX = CELL_SIZE / 2;
-        playerZ = CELL_SIZE / 2;
-        yaw = Math.PI / 4;
+        // Start in the middle of the first cell, looking down the open corridor.
+        // Cell centers sit on (x * CELL_SIZE, z * CELL_SIZE); (CELL_SIZE / 2) is a corner.
+        playerX = 0;
+        playerZ = 0;
         pitch = 0;
+        const startCell = maze[0][0];
+        if (!startCell.walls.right) yaw = -Math.PI / 2;
+        else if (!startCell.walls.bottom) yaw = Math.PI;
+        else if (!startCell.walls.top) yaw = 0;
+        else yaw = Math.PI / 2;
     }
 
-    function addWall(x, z, length, rotation, material) {
-        const geo = new THREE.BoxGeometry(length, WALL_HEIGHT, 0.2);
+    function addWall(x, z, length, rotation, material, interiorX, interiorZ) {
+        const geo = new THREE.BoxGeometry(length, WALL_HEIGHT, 0.22);
         const wall = new THREE.Mesh(geo, material);
         wall.position.set(x, WALL_HEIGHT / 2, z);
         wall.rotation.y = rotation;
         wall.castShadow = true;
         wall.receiveShadow = true;
         scene.add(wall);
+
+        const dx = interiorX - x;
+        const dz = interiorZ - z;
+        const span = Math.hypot(dx, dz) || 1;
+        const seamGeo = new THREE.BoxGeometry(length * 0.98, 0.018, 0.028);
+        const seam = new THREE.Mesh(seamGeo, seamMaterial());
+        seam.position.set(x + dx / span * 0.16, 0.018, z + dz / span * 0.16);
+        seam.rotation.y = rotation;
+        scene.add(seam);
+    }
+
+    function seamMaterial() {
+        if (!seamMaterial.mat) {
+            seamMaterial.mat = new THREE.MeshBasicMaterial({ color: 0xff2418 });
+        }
+        return seamMaterial.mat;
     }
 
     // === COLLISION ===
     function canMoveTo(newX, newZ) {
-        // Check outer bounds
-        const margin = 0.2;
-        if (newX < margin || newX > MAZE_SIZE * CELL_SIZE - margin) return false;
-        if (newZ < margin || newZ > MAZE_SIZE * CELL_SIZE - margin) return false;
+        // Walls are placed on the edges of cells centered at (x * CELL_SIZE, z * CELL_SIZE).
+        // Shift by half a cell so collision lines up with those walls.
+        const half = CELL_SIZE / 2;
+        const edge = 0.28;
+        const min = -half + 0.15;
+        const max = (MAZE_SIZE - 1) * CELL_SIZE + half - 0.15;
+        if (newX < min || newX > max || newZ < min || newZ > max) return false;
 
-        // Get current and target cells
-        const cellX = Math.floor(newX / CELL_SIZE);
-        const cellZ = Math.floor(newZ / CELL_SIZE);
-        
+        const cellX = Math.floor((newX + half) / CELL_SIZE);
+        const cellZ = Math.floor((newZ + half) / CELL_SIZE);
         if (cellX < 0 || cellX >= MAZE_SIZE || cellZ < 0 || cellZ >= MAZE_SIZE) return false;
 
         const cell = maze[cellZ][cellX];
-        const localX = newX - cellX * CELL_SIZE;
-        const localZ = newZ - cellZ * CELL_SIZE;
-        
-        // Check if trying to cross a wall boundary
-        const edgeDist = 0.3; // Distance from cell edge that triggers wall check
-        
-        // Near left edge - check if left wall exists
-        if (localX < edgeDist && cell.walls.left) return false;
-        // Near right edge
-        if (localX > CELL_SIZE - edgeDist && cell.walls.right) return false;
-        // Near top edge (north)
-        if (localZ < edgeDist && cell.walls.top) return false;
-        // Near bottom edge (south)
-        if (localZ > CELL_SIZE - edgeDist && cell.walls.bottom) return false;
+        const localX = newX + half - cellX * CELL_SIZE;
+        const localZ = newZ + half - cellZ * CELL_SIZE;
+
+        if (localX < edge && cell.walls.left) return false;
+        if (localX > CELL_SIZE - edge && cell.walls.right) return false;
+        if (localZ < edge && cell.walls.top) return false;
+        if (localZ > CELL_SIZE - edge && cell.walls.bottom) return false;
 
         return true;
     }
 
     // === GAME LOOP ===
-    function gameLoop() {
+    function cardSteer() {
+        keys.w = false;
+        keys.turnL = false;
+        keys.turnR = false;
+        pitch = -0.22;
+        const reach = 1.15;
+        const open = (angle) => canMoveTo(
+            playerX + (-Math.sin(angle)) * reach,
+            playerZ + (-Math.cos(angle)) * reach
+        );
+        if (open(yaw)) {
+            keys.w = true;
+            return;
+        }
+        for (let step = 0.45; step <= Math.PI; step += 0.45) {
+            if (open(yaw + step)) { yaw += step; break; }
+            if (open(yaw - step)) { yaw -= step; break; }
+        }
+        keys.w = true;
+    }
+
+    function gameLoop(now) {
         if (!gameRunning) return;
         requestAnimationFrame(gameLoop);
 
-        animationTime += 0.016;
+        if (!lastFrame) lastFrame = now || performance.now();
+        const dt = Math.min(0.05, ((now || performance.now()) - lastFrame) / 1000);
+        lastFrame = now || performance.now();
 
-        // Movement - standard FPS controls
+        if (paused) {
+            renderer.render(scene, camera);
+            return;
+        }
+
+        animationTime += dt;
+
+        if (isCard) cardSteer();
+
+        if (keys.turnL) yaw += TURN_SPEED * dt;
+        if (keys.turnR) yaw -= TURN_SPEED * dt;
+
         let dx = 0, dz = 0;
-
-        // Forward/backward (relative to camera facing direction)
-        if (keys.w || keys.up) dz -= 1;    // Forward
-        if (keys.s || keys.down) dz += 1;  // Backward
-        // Strafe left/right
-        if (keys.a || keys.left) dx -= 1;  // Strafe left
-        if (keys.d || keys.right) dx += 1; // Strafe right
+        if (keys.w || keys.up || keys.mouse) dz -= 1;
+        if (keys.s || keys.down) dz += 1;
+        if (keys.a || keys.left) dx -= 1;
+        if (keys.d || keys.right) dx += 1;
 
         if (joystickActive) {
-            dx += joystickDx;
-            dz -= joystickDy;
+            const jx = Math.abs(joystickDx) < 0.12 ? 0 : joystickDx;
+            const jy = Math.abs(joystickDy) < 0.12 ? 0 : joystickDy;
+            dx += jx;
+            dz += jy;
         }
 
         if (dx !== 0 || dz !== 0) {
-            const len = Math.sqrt(dx * dx + dz * dz);
-            dx /= len;
-            dz /= len;
+            const len = Math.hypot(dx, dz);
+            if (len > 1) {
+                dx /= len;
+                dz /= len;
+            }
 
-            // Rotate movement by yaw angle
             const sin = Math.sin(yaw);
             const cos = Math.cos(yaw);
             const moveX = dx * cos + dz * sin;
             const moveZ = -dx * sin + dz * cos;
+            const step = MOVE_SPEED * dt;
 
-            const newX = playerX + moveX * MOVE_SPEED;
-            const newZ = playerZ + moveZ * MOVE_SPEED;
+            const newX = playerX + moveX * step;
+            const newZ = playerZ + moveZ * step;
 
             if (canMoveTo(newX, playerZ)) playerX = newX;
             if (canMoveTo(playerX, newZ)) playerZ = newZ;
@@ -1394,31 +1390,34 @@
         camera.rotation.x = pitch;
 
         // Update flashlight with flicker
-        const flickerIntensity = 1.2 + Math.sin(animationTime * 15) * 0.15 + Math.random() * 0.1;
-        playerLight.intensity = flickerIntensity;
-        playerLight.position.copy(camera.position);
+        playerLight.intensity = 6.5;
         const dir = new THREE.Vector3(0, 0, -1);
         dir.applyQuaternion(camera.quaternion);
-        playerLight.target.position.copy(camera.position).add(dir.multiplyScalar(5));
+        playerLight.position.set(
+            camera.position.x,
+            WALL_HEIGHT - 0.45,
+            camera.position.z
+        );
+        playerLight.target.position.set(
+            camera.position.x + dir.x * 2.8,
+            0.55,
+            camera.position.z + dir.z * 2.8
+        );
+        flickerLight.position.set(
+            camera.position.x + dir.x * 1.1,
+            WALL_HEIGHT - 0.85,
+            camera.position.z + dir.z * 1.1
+        );
+        flickerLight.target.position.set(
+            camera.position.x + dir.x * 1.1,
+            WALL_HEIGHT,
+            camera.position.z + dir.z * 1.1
+        );
 
-        playerLight2.position.copy(camera.position);
-        playerLight2.position.y -= 0.5;
+        playerLight2.position.set(camera.position.x, PLAYER_HEIGHT, camera.position.z);
 
-        // Random flicker light
-        if (Math.random() < 0.02) {
-            flickerLight.position.set(
-                Math.random() * MAZE_SIZE * CELL_SIZE,
-                WALL_HEIGHT * 0.7,
-                Math.random() * MAZE_SIZE * CELL_SIZE
-            );
-            flickerLight.intensity = 0.5 + Math.random() * 0.5;
-            setTimeout(() => { flickerLight.intensity = 0; }, 100 + Math.random() * 200);
-        }
-
-        // Goal animation
         if (goalMesh) {
-            goalMesh.rotation.y = animationTime * 0.5;
-            goalLight.intensity = 0.8 + Math.sin(animationTime * 3) * 0.4;
+            goalLight.intensity = 1.7 + Math.sin(animationTime * 2.2) * 0.2;
         }
 
         // Check win
@@ -1445,11 +1444,10 @@
         const cellSize = size / MAZE_SIZE;
 
         // Background - dark
-        ctx.fillStyle = '#0a0505';
+        ctx.fillStyle = '#101114';
         ctx.fillRect(0, 0, size, size);
 
-        // Draw floor (corridors) first - lighter color to show paths
-        ctx.fillStyle = '#1a0a0a';
+        ctx.fillStyle = '#1a1c20';
         for (let y = 0; y < MAZE_SIZE; y++) {
             for (let x = 0; x < MAZE_SIZE; x++) {
                 const cx = x * cellSize + 1;
@@ -1459,7 +1457,7 @@
         }
 
         // Draw walls - brighter and thicker
-        ctx.strokeStyle = '#882222';
+        ctx.strokeStyle = '#3a3d44';
         ctx.lineWidth = 3;
         ctx.lineCap = 'round';
         for (let y = 0; y < MAZE_SIZE; y++) {
@@ -1478,8 +1476,8 @@
         // Goal - bright green
         const gx = (goalPosition.x / CELL_SIZE) * cellSize + cellSize / 2;
         const gz = (goalPosition.z / CELL_SIZE) * cellSize + cellSize / 2;
-        ctx.fillStyle = '#00ff44';
-        ctx.shadowColor = '#00ff44';
+        ctx.fillStyle = '#e10600';
+        ctx.shadowColor = '#e10600';
         ctx.shadowBlur = 12;
         ctx.beginPath();
         ctx.arc(gx, gz, 5, 0, Math.PI * 2);
@@ -1489,8 +1487,8 @@
         // Player position - red dot
         const px = (playerX / CELL_SIZE) * cellSize + cellSize / 2;
         const pz = (playerZ / CELL_SIZE) * cellSize + cellSize / 2;
-        ctx.fillStyle = '#ff3333';
-        ctx.shadowColor = '#ff3333';
+        ctx.fillStyle = '#f3f0e8';
+        ctx.shadowColor = '#f3f0e8';
         ctx.shadowBlur = 10;
         ctx.beginPath();
         ctx.arc(px, pz, 5, 0, Math.PI * 2);
@@ -1499,10 +1497,10 @@
 
         // Direction arrow - shows where player is looking
         const dirLen = 12;
-        const dirX = px + Math.sin(yaw) * dirLen;
+        const dirX = px - Math.sin(yaw) * dirLen;
         const dirZ = pz - Math.cos(yaw) * dirLen;
         
-        ctx.strokeStyle = '#ffaa00';
+        ctx.strokeStyle = '#e10600';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(px, pz);
@@ -1510,7 +1508,7 @@
         ctx.stroke();
         
         // Arrow head
-        ctx.fillStyle = '#ffaa00';
+        ctx.fillStyle = '#e10600';
         ctx.beginPath();
         ctx.arc(dirX, dirZ, 3, 0, Math.PI * 2);
         ctx.fill();
@@ -1519,8 +1517,10 @@
     // === TIMER ===
     let timerInterval;
     function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
         startTime = Date.now();
         timerInterval = setInterval(() => {
+            if (paused) return;
             elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
             timerEl.textContent = formatTime(elapsedSeconds);
         }, 100);
@@ -1536,9 +1536,37 @@
         return m.toString().padStart(2, '0') + ':' + s.toString().padStart(2, '0');
     }
 
+    function togglePause() {
+        if (!gameRunning) return;
+        paused = !paused;
+        const screen = document.getElementById('pauseScreen');
+        if (screen) screen.classList.toggle('active', paused);
+        document.body.classList.toggle('is-paused', paused);
+        if (paused) {
+            pauseStarted = Date.now();
+            resetAllKeys();
+            if (document.pointerLockElement) document.exitPointerLock();
+        } else {
+            startTime += Date.now() - pauseStarted;
+            lastFrame = 0;
+            if (hasFinePointer()) renderer.domElement.requestPointerLock();
+        }
+        syncLookHint();
+    }
+
     // === WIN ===
     function winGame() {
+        if (isCard) {
+            buildMaze();
+            elapsedSeconds = 0;
+            paused = false;
+            lastFrame = 0;
+            return;
+        }
         gameRunning = false;
+        paused = false;
+        const pauseScreen = document.getElementById('pauseScreen');
+        if (pauseScreen) pauseScreen.classList.remove('active');
         stopTimer();
         stopHorrorEffects();
         
@@ -1549,6 +1577,9 @@
         crosshair.style.display = 'none';
         instructions.style.display = 'none';
         mobileControls.style.display = 'none';
+        document.getElementById('lookHint').hidden = true;
+        document.getElementById('pauseScreen').classList.remove('active');
+        document.body.classList.remove('is-paused');
 
         document.getElementById('winTime').textContent = formatTime(elapsedSeconds);
         winDialog.classList.add('active');
@@ -1579,14 +1610,14 @@
 
     function updateWinLeaderboard(scores) {
         const container = document.getElementById('winLeaderboard');
-        container.innerHTML = '<h4 style="color: #446644;"><i class="fas fa-trophy"></i> Survivors</h4>';
+        container.innerHTML = '<h4>Fastest</h4>';
         scores.forEach(s => {
             const row = document.createElement('div');
             row.className = 'leader-row';
-            row.style.color = '#448844';
+            row.style.color = '#9c978d';
             const name = s.playerName || s.PlayerName || '';
             const time = s.timeSeconds ?? s.TimeSeconds ?? 0;
-            row.innerHTML = `<span>${name}</span><span class="leader-time" style="color: #00ff00;">${formatTime(time)}</span>`;
+            row.innerHTML = `<span>${name}</span><span class="leader-time">${formatTime(time)}</span>`;
             container.appendChild(row);
         });
     }
@@ -1601,6 +1632,9 @@
         keys.down = false;
         keys.left = false;
         keys.right = false;
+        keys.turnL = false;
+        keys.turnR = false;
+        keys.mouse = false;
     }
 
     function setupControls() {
@@ -1617,74 +1651,107 @@
             if (document.hidden) resetAllKeys();
         });
         
-        // Reset keys when pointer lock is lost
+        // The first mousemove after locking the cursor often has a huge delta and spins the view around.
+        let ignoreLook = false;
         document.addEventListener('pointerlockchange', () => {
-            if (!document.pointerLockElement) resetAllKeys();
+            if (document.pointerLockElement === renderer.domElement) {
+                ignoreLook = true;
+            } else {
+                resetAllKeys();
+            }
+            syncLookHint();
         });
 
         document.addEventListener('keydown', (e) => {
-            if (!gameRunning) return;
-            
+            if (!gameRunning || e.repeat && (e.key === 'p' || e.key === 'P' || e.key === 'Escape')) return;
             const key = e.key;
-            // WASD keys
+            if (key === 'p' || key === 'P' || key === 'Escape') {
+                e.preventDefault();
+                togglePause();
+                return;
+            }
+            if (paused) return;
             if (key === 'w' || key === 'W') keys.w = true;
             if (key === 's' || key === 'S') keys.s = true;
             if (key === 'a' || key === 'A') keys.a = true;
             if (key === 'd' || key === 'D') keys.d = true;
-            // Arrow keys (check original case)
+            if (key === 'q' || key === 'Q' || key === 'ArrowLeft') keys.turnL = true;
+            if (key === 'e' || key === 'E' || key === 'ArrowRight') keys.turnR = true;
             if (key === 'ArrowUp') keys.up = true;
             if (key === 'ArrowDown') keys.down = true;
-            if (key === 'ArrowLeft') keys.left = true;
-            if (key === 'ArrowRight') keys.right = true;
         });
 
         document.addEventListener('keyup', (e) => {
             const key = e.key;
-            // WASD keys
             if (key === 'w' || key === 'W') keys.w = false;
             if (key === 's' || key === 'S') keys.s = false;
             if (key === 'a' || key === 'A') keys.a = false;
             if (key === 'd' || key === 'D') keys.d = false;
-            // Arrow keys
+            if (key === 'q' || key === 'Q' || key === 'ArrowLeft') keys.turnL = false;
+            if (key === 'e' || key === 'E' || key === 'ArrowRight') keys.turnR = false;
             if (key === 'ArrowUp') keys.up = false;
             if (key === 'ArrowDown') keys.down = false;
-            if (key === 'ArrowLeft') keys.left = false;
-            if (key === 'ArrowRight') keys.right = false;
         });
 
         // Mouse look
         document.addEventListener('mousemove', (e) => {
-            if (document.pointerLockElement === renderer.domElement) {
-                yaw -= e.movementX * LOOK_SPEED;
-                pitch -= e.movementY * LOOK_SPEED;
-                pitch = Math.max(-Math.PI / 2 + 0.1, Math.min(Math.PI / 2 - 0.1, pitch));
+            if (paused || document.pointerLockElement !== renderer.domElement) return;
+            if (ignoreLook) {
+                ignoreLook = false;
+                return;
             }
+            const maxDelta = 80;
+            const mx = Math.max(-maxDelta, Math.min(maxDelta, e.movementX));
+            const my = Math.max(-maxDelta, Math.min(maxDelta, e.movementY));
+            yaw -= mx * LOOK_SPEED;
+            pitch -= my * LOOK_SPEED;
+            pitch = Math.max(-Math.PI / 3, Math.min(Math.PI / 3, pitch));
         });
 
-        renderer.domElement.addEventListener('click', () => {
-            if (gameRunning) renderer.domElement.requestPointerLock();
+        renderer.domElement.addEventListener('mousedown', (e) => {
+            if (e.button !== 0 || !gameRunning || paused) return;
+            if (document.pointerLockElement !== renderer.domElement) {
+                renderer.domElement.requestPointerLock();
+                return;
+            }
+            keys.mouse = true;
         });
 
-        // Touch look
+        document.addEventListener('mouseup', () => { keys.mouse = false; });
+
+        let lookTouchId = null;
         let touchStartX = 0, touchStartY = 0;
         renderer.domElement.addEventListener('touchstart', (e) => {
-            if (e.touches.length === 1) {
-                touchStartX = e.touches[0].clientX;
-                touchStartY = e.touches[0].clientY;
-            }
-        });
+            if (lookTouchId !== null) return;
+            const touch = e.changedTouches[0];
+            lookTouchId = touch.identifier;
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+        }, { passive: true });
 
         renderer.domElement.addEventListener('touchmove', (e) => {
-            if (e.touches.length === 1 && gameRunning) {
-                const dx = e.touches[0].clientX - touchStartX;
-                const dy = e.touches[0].clientY - touchStartY;
+            if (!gameRunning || paused || lookTouchId === null) return;
+            for (let i = 0; i < e.changedTouches.length; i++) {
+                const touch = e.changedTouches[i];
+                if (touch.identifier !== lookTouchId) continue;
+                e.preventDefault();
+                const dx = Math.max(-40, Math.min(40, touch.clientX - touchStartX));
+                const dy = Math.max(-40, Math.min(40, touch.clientY - touchStartY));
                 yaw -= dx * 0.005;
                 pitch -= dy * 0.005;
-                pitch = Math.max(-Math.PI / 2 + 0.1, Math.min(Math.PI / 2 - 0.1, pitch));
-                touchStartX = e.touches[0].clientX;
-                touchStartY = e.touches[0].clientY;
+                pitch = Math.max(-Math.PI / 3, Math.min(Math.PI / 3, pitch));
+                touchStartX = touch.clientX;
+                touchStartY = touch.clientY;
             }
-        });
+        }, { passive: false });
+
+        function endLookTouch(e) {
+            for (let i = 0; i < e.changedTouches.length; i++) {
+                if (e.changedTouches[i].identifier === lookTouchId) lookTouchId = null;
+            }
+        }
+        renderer.domElement.addEventListener('touchend', endLookTouch);
+        renderer.domElement.addEventListener('touchcancel', endLookTouch);
 
         // Joystick
         const joystickBase = document.getElementById('joystickBase');
@@ -1703,6 +1770,7 @@
             for (let i = 0; i < e.changedTouches.length; i++) {
                 const touch = e.changedTouches[i];
                 if (touch.identifier === joystickTouchId) {
+                    e.preventDefault();
                     const rect = joystickBase.getBoundingClientRect();
                     const centerX = rect.left + rect.width / 2;
                     const centerY = rect.top + rect.height / 2;
@@ -1719,9 +1787,9 @@
                     joystickDy = dy / maxDist;
                 }
             }
-        });
+        }, { passive: false });
 
-        document.addEventListener('touchend', (e) => {
+        function releaseJoystick(e) {
             for (let i = 0; i < e.changedTouches.length; i++) {
                 if (e.changedTouches[i].identifier === joystickTouchId) {
                     joystickActive = false;
@@ -1731,65 +1799,78 @@
                     joystickTouchId = null;
                 }
             }
-        });
+        }
+
+        document.addEventListener('touchend', releaseJoystick);
+        document.addEventListener('touchcancel', releaseJoystick);
     }
 
     // === START GAME ===
     function startGame() {
         playerName = playerNameInput.value.trim();
+        playerNameInput.classList.remove('is-invalid');
         if (!playerName) {
-            playerNameInput.style.borderColor = '#ff0000';
-            playerNameInput.style.boxShadow = '0 0 20px rgba(255, 0, 0, 0.5)';
+            playerNameInput.classList.add('is-invalid');
+            playerNameInput.focus();
             return;
         }
 
         startDialog.classList.add('hidden');
-        hudEl.style.display = 'flex';
-        minimapContainer.style.display = 'block';
-        crosshair.style.display = 'block';
-        instructions.style.display = 'block';
-
-        if ('ontouchstart' in window) {
-            mobileControls.style.display = 'block';
-            instructions.style.display = 'none';
-        }
-
+        showPlayChrome();
         buildMaze();
+        paused = false;
+        lastFrame = 0;
         gameRunning = true;
         startTimer();
         startHorrorEffects();
         gameLoop();
+        syncLookHint();
+        if (hasFinePointer() && !isCard) renderer.domElement.requestPointerLock();
+    }
 
-        // Request pointer lock on desktop
-        if (!('ontouchstart' in window)) {
-            renderer.domElement.requestPointerLock();
-        }
+    function hasFinePointer() {
+        return window.matchMedia('(any-pointer: fine)').matches;
+    }
+
+    function hasCoarsePointer() {
+        return window.matchMedia('(any-pointer: coarse)').matches;
+    }
+
+    function isHandheld() {
+        return hasCoarsePointer() || window.matchMedia('(max-width: 800px)').matches;
+    }
+
+    function showPlayChrome() {
+        hudEl.style.display = 'flex';
+        minimapContainer.style.display = 'block';
+        crosshair.style.display = 'block';
+        instructions.style.display = isHandheld() ? 'none' : 'block';
+        mobileControls.style.display = isHandheld() ? 'block' : 'none';
+    }
+
+    function syncLookHint() {
+        const hint = document.getElementById('lookHint');
+        if (!hint) return;
+        const locked = document.pointerLockElement === renderer.domElement;
+        hint.hidden = !(gameRunning && !paused && hasFinePointer() && !isHandheld() && !locked);
     }
 
     function playAgain() {
         winDialog.classList.remove('active');
         buildMaze();
+        paused = false;
+        lastFrame = 0;
         gameRunning = true;
         elapsedSeconds = 0;
         timerEl.textContent = '00:00';
-        
-        hudEl.style.display = 'flex';
-        minimapContainer.style.display = 'block';
-        crosshair.style.display = 'block';
-        instructions.style.display = 'block';
-        
-        if ('ontouchstart' in window) {
-            mobileControls.style.display = 'block';
-            instructions.style.display = 'none';
-        }
-
+        document.getElementById('pauseScreen').classList.remove('active');
+        document.body.classList.remove('is-paused');
+        showPlayChrome();
         startTimer();
         startHorrorEffects();
         gameLoop();
-
-        if (!('ontouchstart' in window)) {
-            renderer.domElement.requestPointerLock();
-        }
+        syncLookHint();
+        if (hasFinePointer()) renderer.domElement.requestPointerLock();
     }
 
     // === INIT ===
@@ -1797,6 +1878,16 @@
     setupControls();
 
     startBtn.addEventListener('click', startGame);
+    if (isCard) {
+        playerNameInput.value = 'Preview';
+        startGame();
+    }
+    document.getElementById('resumeBtn').addEventListener('click', togglePause);
+    document.getElementById('pauseBtn').addEventListener('click', togglePause);
+    document.getElementById('lookHint').addEventListener('click', () => {
+        if (gameRunning && !paused) renderer.domElement.requestPointerLock();
+    });
+    playerNameInput.addEventListener('input', () => playerNameInput.classList.remove('is-invalid'));
     playerNameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') startGame(); });
     playAgainBtn.addEventListener('click', playAgain);
 </script>

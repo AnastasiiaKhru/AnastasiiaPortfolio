@@ -422,6 +422,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 url.searchParams.set('filter', category);
             }
             window.history.replaceState({}, '', url);
+
+            const header = document.querySelector('.page-projects .page-header');
+            const filter = document.querySelector('.projects-filter');
+            const anchor = header || filter;
+            if (!anchor) return;
+            const top = anchor.getBoundingClientRect().bottom + window.scrollY;
+            window.scrollTo({
+                top: Math.max(0, top),
+                behavior: prefersReduced ? 'auto' : 'smooth'
+            });
         };
 
         filterBtns.forEach((btn) => {

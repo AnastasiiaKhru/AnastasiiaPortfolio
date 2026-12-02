@@ -1,0 +1,988 @@
+/* PlayZone — sportsbook-grade product surface.
+   Near-black field, warm paper type, one signal red. */
+
+:root {
+    --pz-bg: #090909;
+    --pz-bg-2: #111113;
+    --pz-line: rgba(243, 240, 232, 0.12);
+    --pz-line-strong: rgba(243, 240, 232, 0.22);
+    --pz-paper: #f3f0e8;
+    --pz-muted: #9c978d;
+    --pz-red: #e10600;
+    --pz-red-deep: #9d0700;
+    --pz-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --pz-ui: "Outfit", "Segoe UI", sans-serif;
+}
+
+body.pz-lobby,
+body.pz-maze,
+body.pz-snake {
+    background: var(--pz-bg);
+    color: var(--pz-paper);
+    font-family: var(--pz-ui);
+}
+
+body.pz-lobby {
+    min-height: 100vh;
+}
+
+.pz-lobby .bg-animation,
+.pz-lobby .grid-overlay,
+.pz-snake .bg-animation,
+.pz-snake .grid-overlay {
+    display: none;
+}
+
+/* Lobby */
+.pz-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.25rem 2rem;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.pz-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--pz-line);
+}
+
+.pz-back {
+    color: var(--pz-muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.pz-back:hover,
+.pz-back:focus-visible {
+    color: var(--pz-paper);
+}
+
+.pz-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pz-paper);
+}
+
+.pz-live i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--pz-red);
+    box-shadow: 0 0 0 0 rgba(225, 6, 0, 0.6);
+    animation: pz-pulse 1.8s ease-out infinite;
+}
+
+@keyframes pz-pulse {
+    70% { box-shadow: 0 0 0 8px rgba(225, 6, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(225, 6, 0, 0); }
+}
+
+.pz-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem 2rem;
+    padding: 1.5rem 0 1.15rem;
+}
+
+.pz-kicker {
+    margin: 0 0 0.6rem;
+    color: var(--pz-red);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.pz-title {
+    margin: 0;
+    font-family: var(--pz-display);
+    font-weight: 600;
+    font-size: clamp(3.4rem, 8vw, 5.4rem);
+    line-height: 0.84;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.pz-lede {
+    max-width: 28rem;
+    margin: 0;
+    color: var(--pz-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.pz-board {
+    display: grid;
+    gap: 0.75rem;
+}
+
+@media (min-width: 860px) {
+    .pz-hero {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: end;
+    }
+    .pz-board {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 640px) {
+    .pz-card__foot {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .pz-play { width: 100%; }
+}
+
+.pz-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    text-decoration: none;
+    color: inherit;
+    background: #101114;
+    border: 1px solid var(--pz-line);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pz-card:hover,
+.pz-card:focus-visible {
+    border-color: var(--pz-paper);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.pz-card:focus-visible {
+    box-shadow: 0 0 0 2px var(--pz-red);
+}
+
+.pz-stage {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: #0c0d10;
+}
+
+.pz-stage__img,
+.pz-stage__live {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    transform: scale(1.02);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pz-stage__live {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: #090909;
+    pointer-events: none;
+    transform: none;
+}
+
+.pz-card:hover .pz-stage__img,
+.pz-card:focus-visible .pz-stage__img {
+    transform: scale(1.06);
+}
+
+.pz-stage__shade {
+    position: absolute;
+    inset: auto 0 0;
+    height: 18%;
+    background: linear-gradient(to top, #101114 0%, rgba(16, 17, 20, 0) 100%);
+    pointer-events: none;
+}
+
+.pz-stage__hud {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.7rem;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.28rem 0.5rem 0.22rem;
+    background: rgba(9, 9, 9, 0.72);
+    border: 1px solid var(--pz-line-strong);
+    color: var(--pz-paper);
+    line-height: 1;
+}
+
+.pz-stage__hud b {
+    font-family: var(--pz-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.pz-stage__hud i {
+    color: var(--pz-muted);
+    font-style: normal;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.pz-stage--snake .pz-stage__img {
+    object-position: center;
+}
+
+.pz-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+    padding: 1rem 1.1rem 1.1rem;
+}
+
+.pz-card--lead .pz-stage {
+    background:
+        radial-gradient(80% 80% at 80% 0%, rgba(225, 6, 0, 0.28), transparent 60%),
+        #0c0d10;
+}
+
+.pz-card__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pz-paper);
+}
+
+.pz-card__meta span:last-child {
+    color: var(--pz-muted);
+}
+
+.pz-card h2 {
+    margin: 0;
+    font-family: var(--pz-display);
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+
+.pz-card p {
+    margin: 0;
+    max-width: 28rem;
+    color: var(--pz-muted);
+    line-height: 1.45;
+}
+
+.pz-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+}
+
+.pz-specs {
+    margin: 0;
+    color: var(--pz-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+}
+
+.pz-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-width: 5.5rem;
+    min-height: 2.5rem;
+    background: var(--pz-red);
+    color: #fff;
+    border: 0;
+    padding: 0.65rem 1rem;
+    font-family: var(--pz-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.pz-card:hover .pz-play,
+.pz-card:focus-visible .pz-play {
+    background: var(--pz-red-deep);
+}
+
+.pz-foot {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    color: var(--pz-muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+}
+
+.pz-foot a {
+    color: var(--pz-paper);
+    text-decoration: none;
+}
+
+.pz-foot a:hover { color: var(--pz-red); }
+
+/* Shared game chrome, loaded after each page's own styles */
+body.pz-maze .game-nav,
+body.pz-snake .game-nav {
+    top: 0.85rem;
+    padding: 0.3rem;
+    background: rgba(9, 9, 9, 0.88);
+    border: 1px solid var(--pz-line);
+    border-radius: 999px;
+    backdrop-filter: blur(16px);
+}
+
+body.pz-maze .game-nav__link,
+body.pz-snake .game-nav__link {
+    border-radius: 999px;
+    color: var(--pz-muted);
+    font-family: var(--pz-ui);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+}
+
+body.pz-maze .game-nav__link--active,
+body.pz-snake .game-nav__link--active {
+    background: var(--pz-paper);
+    color: #090909;
+    border: 0;
+}
+
+body.pz-maze .hud-item,
+body.pz-snake .score-item {
+    background: rgba(9, 9, 9, 0.78) !important;
+    border: 1px solid var(--pz-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+body.pz-maze .hud-timer,
+body.pz-snake .score-value,
+body.pz-snake .game-title,
+body.pz-maze .start-title,
+body.pz-maze .win-title,
+body.pz-snake .dialog-title,
+body.pz-snake .game-over-title {
+    font-family: var(--pz-display) !important;
+    letter-spacing: 0.04em;
+}
+
+body.pz-maze .hud-item i { color: var(--pz-red) !important; }
+body.pz-maze .hud-timer { color: var(--pz-paper) !important; text-shadow: none !important; }
+
+body.pz-maze .start-dialog,
+body.pz-maze .win-dialog,
+body.pz-snake .name-dialog,
+body.pz-snake .game-over-dialog {
+    background: rgba(9, 9, 9, 0.82) !important;
+}
+
+body.pz-maze .start-content,
+body.pz-maze .win-content,
+body.pz-snake .dialog-content,
+body.pz-snake .game-over-content {
+    background: #101012 !important;
+    border: 1px solid var(--pz-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--pz-paper);
+}
+
+body.pz-maze .start-title,
+body.pz-maze .win-title,
+body.pz-snake .dialog-title,
+body.pz-snake .game-over-title {
+    color: var(--pz-paper) !important;
+    text-shadow: none !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--pz-paper) !important;
+}
+
+body.pz-maze .start-subtitle,
+body.pz-maze .input-label,
+body.pz-snake .dialog-subtitle,
+body.pz-snake .input-label {
+    color: var(--pz-muted) !important;
+}
+
+body.pz-maze .name-input,
+body.pz-snake .name-input {
+    background: #090909 !important;
+    border: 1px solid var(--pz-line-strong) !important;
+    border-radius: 0 !important;
+    color: var(--pz-paper) !important;
+    font-family: var(--pz-ui) !important;
+}
+
+body.pz-maze .name-input:focus,
+body.pz-snake .name-input:focus {
+    border-color: var(--pz-red) !important;
+    box-shadow: none !important;
+}
+
+body.pz-maze .btn-start,
+body.pz-maze .btn-play-again,
+body.pz-snake .btn-start,
+body.pz-snake .btn-restart,
+body.pz-snake .btn-resume {
+    background: var(--pz-red) !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: var(--pz-ui) !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+body.pz-maze .btn-start:hover,
+body.pz-maze .btn-play-again:hover,
+body.pz-snake .btn-start:hover,
+body.pz-snake .btn-restart:hover {
+    background: var(--pz-red-deep) !important;
+}
+
+body.pz-maze .leaderboard-mini,
+body.pz-snake .leaderboard {
+    background: transparent !important;
+    border: 1px solid var(--pz-line) !important;
+    border-radius: 0 !important;
+}
+
+body.pz-maze .leaderboard-mini h4,
+body.pz-snake .leaderboard-title,
+body.pz-maze .leader-time,
+body.pz-snake .leader-score {
+    color: var(--pz-paper) !important;
+}
+
+body.pz-maze .leader-row,
+body.pz-snake .leader-item {
+    color: var(--pz-muted) !important;
+    border-color: var(--pz-line) !important;
+}
+
+body.pz-maze .start-content .return-to-games {
+    position: static !important;
+    display: flex;
+    margin: 0 0 1.4rem;
+    color: var(--pz-muted) !important;
+}
+
+body.pz-maze .start-subtitle,
+body.pz-maze .win-content p,
+body.pz-snake .dialog-subtitle {
+    font-style: normal !important;
+    font-family: var(--pz-ui) !important;
+}
+body.pz-maze .horror-overlay,
+body.pz-maze .warning-text,
+body.pz-maze .horror-icon {
+    display: none !important;
+}
+
+body.pz-maze .hud-pause,
+body.pz-maze .look-hint {
+    appearance: none;
+    border: 1px solid var(--pz-line-strong);
+    background: rgba(9, 9, 9, 0.82);
+    color: var(--pz-paper);
+    font-family: var(--pz-ui);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.55rem 0.8rem;
+    cursor: pointer;
+}
+
+body.pz-maze .hud-pause:hover,
+body.pz-maze .look-hint:hover,
+body.pz-maze .btn-start:active,
+body.pz-maze .btn-play-again:active {
+    background: var(--pz-red);
+    border-color: var(--pz-red);
+    color: #fff;
+}
+
+body.pz-maze .look-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 4.5rem;
+    transform: translateX(-50%);
+    z-index: 80;
+}
+
+body.pz-maze .look-hint[hidden] { display: none; }
+
+body.pz-maze .stick-label {
+    margin: 0.45rem 0 0;
+    color: var(--pz-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+body.pz-maze .name-input.is-invalid {
+    border-color: var(--pz-red) !important;
+}
+
+body.pz-maze .crosshair svg {
+    filter: none;
+}
+
+body.pz-maze .instructions,
+body.pz-snake .controls-help {
+    background: rgba(9, 9, 9, 0.8);
+    border: 1px solid var(--pz-line);
+    color: var(--pz-muted);
+    border-radius: 0;
+}
+
+body.pz-maze .instructions kbd,
+body.pz-snake .controls-help kbd {
+    background: transparent;
+    border: 1px solid var(--pz-line-strong);
+    color: var(--pz-paper);
+    border-radius: 2px;
+}
+
+body.pz-maze .mobile-controls {
+    left: max(1rem, env(safe-area-inset-left));
+    right: auto;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    transform: none;
+}
+
+body.pz-maze .joystick-base {
+    background: rgba(9, 9, 9, 0.72);
+    border-color: var(--pz-line-strong);
+}
+
+body.pz-maze .joystick-knob {
+    background: var(--pz-paper);
+    border-color: var(--pz-paper);
+    box-shadow: none;
+}
+
+body.pz-maze .minimap-container {
+    border: 1px solid var(--pz-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+body.pz-snake .snake-animation { display: none !important; }
+
+body.pz-snake .dialog-content::before,
+body.pz-snake .game-over-content::before {
+    background: var(--pz-red) !important;
+    animation: none !important;
+}
+
+body.pz-snake .score-value,
+body.pz-snake .game-title {
+    color: var(--pz-paper) !important;
+    text-shadow: none !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--pz-paper) !important;
+}
+
+body.pz-snake .canvas-container,
+body.pz-snake .canvas-inner {
+    border-radius: 0 !important;
+    border-color: var(--pz-line) !important;
+    box-shadow: none !important;
+}
+
+body.pz-snake .score-label { color: var(--pz-muted) !important; letter-spacing: 0.12em; text-transform: uppercase; }
+body.pz-snake .score-item--best .score-value,
+body.pz-snake .score-item--level .score-value,
+body.pz-snake .score-item--combo .score-value { color: var(--pz-paper) !important; }
+
+body.pz-snake .d-pad-btn {
+    background: rgba(9, 9, 9, 0.86);
+    border: 1px solid var(--pz-line-strong);
+    color: var(--pz-paper);
+    border-radius: 0;
+}
+
+body.pz-maze .pause-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(9, 9, 9, 0.72);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+body.pz-maze .pause-screen.active { display: flex; }
+
+body.pz-maze .pause-screen h2 {
+    margin: 0;
+    font-family: var(--pz-display);
+    font-size: 4rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 0.9;
+}
+
+body.pz-maze .pause-screen .btn-start {
+    width: auto;
+    min-width: 11rem;
+    align-self: center;
+    padding: 0.9rem 1.75rem;
+}
+
+body.pz-maze.is-paused .hud-pause,
+body.pz-maze.is-paused .instructions {
+    visibility: hidden;
+}
+
+body.pz-maze .name-input::placeholder {
+    color: #8a847a !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pz-live i,
+    .pz-card,
+    .pz-stage__img { animation: none !important; transition: none !important; }
+}
+
+:focus-visible {
+    outline: 2px solid var(--pz-red);
+    outline-offset: 3px;
+}
+
+/* Snake table — the board is the page */
+body.pz-snake .snake-game {
+    min-height: 100vh;
+    padding: 4.4rem 1.25rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.pz-snake .game-header { display: none; }
+
+body.pz-snake .game-layout {
+    width: min(1040px, 100%);
+    max-width: 1040px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15.5rem;
+    gap: 1rem;
+    align-items: stretch;
+}
+
+body.pz-snake .game-area {
+    width: min(100%, 82vh);
+    max-width: none;
+    gap: 0.7rem;
+    justify-self: center;
+}
+
+body.pz-snake .canvas-inner { position: relative; }
+
+body.pz-snake .score-hud {
+    position: absolute;
+    z-index: 4;
+    top: 0.7rem;
+    left: 0.85rem;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 0.85rem;
+    width: auto;
+    pointer-events: none;
+}
+
+body.pz-snake .score-item {
+    min-width: 0 !important;
+    padding: 0 !important;
+    text-align: left;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+body.pz-snake .score-label {
+    margin-bottom: 0.15rem;
+    font-size: 0.62rem;
+}
+
+body.pz-snake .score-value {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+body.pz-snake .canvas-container {
+    width: 100%;
+    padding: 0 !important;
+    background: #050506 !important;
+    border: 0 !important;
+}
+
+body.pz-snake .canvas-inner { background: #050506 !important; }
+
+body.pz-snake #gameCanvas {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    border-radius: 0;
+}
+
+body.pz-snake .controls-help {
+    width: 100%;
+    margin: 0;
+    justify-content: flex-start;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.75rem;
+}
+
+body.pz-snake .control-hint {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--pz-muted);
+}
+
+body.pz-snake .sidebar {
+    width: auto;
+    max-width: none;
+    position: static;
+}
+
+body.pz-snake .leaderboard {
+    height: 100%;
+    padding: 0.85rem 0.9rem !important;
+}
+
+body.pz-snake .leaderboard-title {
+    font-family: var(--pz-ui) !important;
+    font-size: 0.68rem !important;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+body.pz-snake .leader-item {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--pz-line) !important;
+    border-radius: 0 !important;
+    padding: 0.65rem 0 !important;
+}
+
+body.pz-snake .leader-rank {
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--pz-muted) !important;
+    border: 1px solid var(--pz-line);
+    font-family: var(--pz-display);
+}
+
+body.pz-snake .leader-item:nth-child(1) .leader-rank {
+    color: var(--pz-paper) !important;
+    border-color: var(--pz-red);
+    background: transparent !important;
+}
+
+body.pz-snake .leader-item:nth-child(2) .leader-rank,
+body.pz-snake .leader-item:nth-child(3) .leader-rank {
+    background: transparent !important;
+    color: var(--pz-muted) !important;
+}
+
+body.pz-snake .leader-name { color: var(--pz-paper) !important; font-weight: 500; }
+
+body.pz-snake .pause-overlay {
+    background: rgba(9, 9, 9, 0.84) !important;
+    border-radius: 0 !important;
+}
+
+body.pz-snake .pause-text {
+    color: var(--pz-paper) !important;
+    font-family: var(--pz-display) !important;
+    letter-spacing: 0.12em;
+}
+
+body.pz-snake .dialog-content,
+body.pz-snake .game-over-content {
+    width: min(26rem, calc(100vw - 2rem));
+    padding: 1.6rem 1.5rem 1.4rem !important;
+}
+
+body.pz-snake .dialog-title,
+body.pz-snake .game-over-title {
+    font-size: clamp(3.2rem, 8vw, 4.4rem);
+    font-weight: 600;
+    line-height: 0.85;
+    letter-spacing: 0.04em;
+    margin: 0 0 0.7rem;
+}
+
+body.pz-snake .dialog-back-link,
+body.pz-snake .back-to-menu {
+    position: static !important;
+    display: block;
+    width: 100%;
+    margin: 0 0 1.15rem;
+    padding: 0 !important;
+    color: var(--pz-muted) !important;
+    background: transparent !important;
+    text-decoration: none;
+    text-align: left;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+}
+
+body.pz-snake .back-to-menu { margin: 0.9rem 0 0; }
+
+body.pz-snake .final-score {
+    font-family: var(--pz-display);
+    font-size: 4.5rem;
+    font-weight: 600;
+    line-height: 0.9;
+    color: var(--pz-paper) !important;
+    text-shadow: none !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--pz-paper) !important;
+}
+
+body.pz-snake .btn-new-player {
+    background: transparent !important;
+    color: var(--pz-paper) !important;
+    border: 1px solid var(--pz-line-strong) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: var(--pz-ui) !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+body.pz-snake .new-high { color: var(--pz-red) !important; }
+
+@media (max-width: 860px) {
+    body.pz-snake .game-layout { grid-template-columns: 1fr; }
+    body.pz-snake .snake-game { align-items: stretch; padding-top: 4.2rem; }
+    body.pz-snake .sidebar { position: static; max-width: none; }
+    body.pz-snake .game-area { width: min(100%, calc(100dvh - 18rem)); }
+    body.pz-snake .d-pad { display: block; margin: 0.45rem auto 0; }
+    body.pz-snake .controls-help { display: none; }
+    body.pz-maze .hud { top: max(3.5rem, calc(env(safe-area-inset-top) + 3rem)); }
+    body.pz-lobby { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+html:has(body.pz-lobby.is-card),
+body.pz-lobby.is-card { overflow: hidden; height: 100%; background: #090909; }
+body.pz-lobby.is-card .pz-back,
+body.pz-lobby.is-card .pz-lede,
+body.pz-lobby.is-card .pz-foot,
+body.pz-lobby.is-card .pz-card p,
+body.pz-lobby.is-card .pz-card__foot { display: none; }
+body.pz-lobby.is-card .pz-shell {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.55rem;
+}
+body.pz-lobby.is-card .pz-top { padding: 0; }
+body.pz-lobby.is-card .pz-hero {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0;
+}
+body.pz-lobby.is-card .pz-kicker { margin: 0; font-size: 0.62rem; }
+body.pz-lobby.is-card .pz-title { font-size: 1.7rem; }
+body.pz-lobby.is-card .pz-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+}
+body.pz-lobby.is-card .pz-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    border: 1px solid rgba(243, 240, 232, 0.14);
+    pointer-events: none;
+}
+body.pz-lobby.is-card .pz-card.is-on { border-color: #e10600; }
+body.pz-lobby.is-card .pz-stage { flex: 1; height: auto; min-height: 0; }
+body.pz-lobby.is-card .pz-card__body { padding: 0.4rem 0.45rem 0.45rem; }
+body.pz-lobby.is-card .pz-card h2 { font-size: 0.95rem; }
+body.pz-lobby.is-card .pz-stage__img { animation: pz-card-push 7s ease-in-out infinite alternate; }
+@keyframes pz-card-push {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.1); }
+}
+
+body.pz-maze.is-card .game-nav,
+body.pz-maze.is-card .start-dialog,
+body.pz-maze.is-card .minimap-container,
+body.pz-maze.is-card .mobile-controls,
+body.pz-maze.is-card .instructions,
+body.pz-maze.is-card .look-hint,
+body.pz-maze.is-card .win-dialog,
+body.pz-maze.is-card .pause-screen,
+body.pz-maze.is-card .hud-pause { display: none !important; }
+body.pz-maze.is-card .hud { top: 0.55rem; left: 0.55rem; }
+
+body.pz-snake.is-card .game-nav,
+body.pz-snake.is-card .name-dialog,
+body.pz-snake.is-card .sidebar,
+body.pz-snake.is-card .d-pad,
+body.pz-snake.is-card .controls-help,
+body.pz-snake.is-card .game-over-dialog,
+body.pz-snake.is-card .pause-overlay,
+body.pz-snake.is-card .bg-animation,
+body.pz-snake.is-card .grid-overlay { display: none !important; }
+body.pz-snake.is-card .snake-game { padding: 0 !important; min-height: 100vh; }
+body.pz-snake.is-card .game-layout { display: block !important; }
+body.pz-snake.is-card .game-area { width: 100% !important; height: 100vh; }
+body.pz-snake.is-card .canvas-container,
+body.pz-snake.is-card .canvas-inner { height: 100vh; }
+body.pz-snake.is-card .canvas-inner { display: grid; place-items: center; background: #090909; }
+body.pz-snake.is-card canvas { width: min(100vw, 100vh) !important; height: auto !important; }

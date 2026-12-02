@@ -4,11 +4,77 @@
 }
 @section Styles {
 <style>
-    .page-inner--projects .projects-filter {
-        top: 74px;
-        padding: 0.9rem;
-        margin-bottom: 2rem;
-        border-radius: 1rem;
+    .page-inner--projects .container--projects-wide {
+        display: grid;
+        grid-template-columns: 9.4rem minmax(0, 1fr);
+        gap: 0.5rem 1.6rem;
+        align-items: start;
+    }
+
+    .page-inner--projects .projects-page {
+        min-width: 0;
+    }
+
+    body.theme-editorial .page-inner--projects .projects-filter {
+        position: sticky;
+        top: 92px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.1rem;
+        width: 100%;
+        margin: 0.35rem 0 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body.theme-editorial .page-inner--projects .filter-btn {
+        padding: 0.38rem 0 0.38rem 0.7rem;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: inset 1px 0 0 rgba(232, 183, 183, 0.28);
+        color: rgba(252, 243, 238, 0.62);
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        line-height: 1.25;
+        text-align: left;
+        white-space: normal;
+    }
+
+    body.theme-editorial .page-inner--projects .filter-btn:hover {
+        border: 0;
+        color: #fcf3ee;
+        background: transparent;
+        box-shadow: inset 1px 0 0 #e8b7b7;
+    }
+
+    body.theme-editorial .page-inner--projects .filter-btn.active {
+        color: #e8b7b7;
+        background: transparent;
+        border: 0;
+        box-shadow: inset 2px 0 0 #e8b7b7;
+    }
+
+    body.page-projects .page-hero__actions {
+        margin-top: 1.15rem;
+    }
+
+    body.page-projects .page-hero__actions .gbtn--fill {
+        min-height: 50px;
+        padding: 0 1.35rem;
+        border-radius: 999px;
+        background: #e8b7b7;
+        color: #421c2c;
+        box-shadow: 0 0 0 6px rgba(232, 183, 183, 0.16), 0 12px 28px rgba(232, 183, 183, 0.28);
+    }
+
+    body.page-projects .page-hero__craft {
+        margin-top: 1.15rem;
     }
 
     .page-inner--projects .projects-grid {
@@ -24,10 +90,28 @@
         border-radius: 1rem;
     }
 
-    @@media (max-width: 768px) {
-        .page-inner--projects .projects-filter {
+    @@media (max-width: 620px) {
+        .page-inner--projects .container--projects-wide {
+            grid-template-columns: 1fr;
+        }
+
+        body.theme-editorial .page-inner--projects .projects-filter {
+            position: sticky;
             top: 62px;
-            padding: 0.7rem;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 0.15rem 0.85rem;
+            margin: 0 0 0.4rem;
+            padding: 0.35rem 0;
+            background: rgba(66, 28, 44, 0.92);
+        }
+
+        body.theme-editorial .page-inner--projects .filter-btn,
+        body.theme-editorial .page-inner--projects .filter-btn.active,
+        body.theme-editorial .page-inner--projects .filter-btn:hover {
+            width: auto;
+            padding: 0.2rem 0;
+            box-shadow: none;
         }
     }
 </style>
@@ -38,15 +122,15 @@
             <p class="page-header__label">Selected work</p>
             <h1 class="page-header__title">All the work.</h1>
             <p class="page-header__lead">Shopify storefronts, WordPress sites, full-stack apps, brand systems, and interactive pieces. Filter by the kind of work.</p>
+            <div class="page-hero__actions">
+                <a class="gbtn gbtn--fill" href="#work">Browse the work</a>
+                <a class="gbtn gbtn--line" asp-controller="Home" asp-action="Contact">Hire me</a>
+            </div>
             <ol class="page-hero__craft">
                 <li><span>01</span> Commerce and storefronts</li>
                 <li><span>02</span> Sites, apps, and tools</li>
                 <li><span>03</span> Brand, marketing, and games</li>
             </ol>
-            <div class="page-hero__actions">
-                <a class="gbtn gbtn--fill" href="#work">Browse the work</a>
-                <a class="gbtn gbtn--line" asp-controller="Home" asp-action="Contact">Hire me</a>
-            </div>
         </div>
     </header>
 

@@ -20,17 +20,19 @@
                         Drag anywhere on this screen
                     </span>
                 </p>
-                <p class="g1__turn" data-turn hidden>My turn<em>.</em></p>
-                <button type="button" class="gframe__again" data-again hidden>Draw again</button>
+                <p class="g1__turn" data-turn hidden>My turn</p>
                 <div class="gframe__body" data-lock>
                     <h1>All the <em>work.</em></h1>
+                    <div class="g1__rule">
+                        <div class="g1__lane" data-lane aria-hidden="true"></div>
+                    </div>
                     <div class="gframe__actions">
-                        <a class="gbtn gbtn--fill" asp-controller="Home" asp-action="Projects">View my work <span class="gbtn__arr" aria-hidden="true">&rarr;</span></a>
-                        <a class="gbtn gbtn--line" asp-controller="Home" asp-action="Resume">Resume <span class="gbtn__arr" aria-hidden="true">&rarr;</span></a>
+                        <a class="gbtn gbtn--fill" asp-controller="Home" asp-action="Projects">View my work</a>
+                        <a class="gbtn gbtn--line" asp-controller="Home" asp-action="Resume">Resume</a>
                         <button type="button" class="gbtn gbtn--line" data-straighten hidden>Straighten it</button>
                     </div>
                 </div>
-                <div class="g1__lane" data-lane aria-hidden="true"></div>
+                <button type="button" class="gframe__again" data-again hidden>Draw again</button>
             </div>
         </div>
     </div>

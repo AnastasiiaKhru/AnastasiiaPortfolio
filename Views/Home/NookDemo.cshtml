@@ -1,0 +1,156 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nook — React shelf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #101218;
+            --panel: #181b24;
+            --line: rgba(244, 241, 234, 0.12);
+            --text: #f4f1ea;
+            --muted: #9a958c;
+            --accent: #e8b7b7;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: Outfit, "Segoe UI", sans-serif; }
+        #root { height: 100%; }
+        .app { height: 100%; display: grid; grid-template-rows: auto 1fr; }
+        header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--line); }
+        header h1 { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.03em; }
+        header p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.82rem; }
+        .count { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+        .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 0; }
+        .catalog { padding: 1rem; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.45rem; }
+        .catalog button, .shelf button {
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--text);
+            font: 500 0.92rem Outfit, sans-serif;
+            text-align: left;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .catalog button { padding: 0.7rem 0.8rem; }
+        .catalog button small { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.72rem; font-weight: 400; }
+        .catalog button.is-on, .shelf button:hover, .catalog button:hover { border-color: var(--accent); }
+        .shelf { padding: 1.25rem; display: flex; flex-direction: column; min-height: 0; }
+        .shelf h2 { margin: 0 0 0.85rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+        .board { flex: 1; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.7rem; padding: 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+        .shelf button { display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.7rem; }
+        .mark { width: 28px; height: 28px; display: grid; place-items: center; }
+        .mark i { display: block; background: var(--accent); }
+        .mark.lamp i { width: 8px; height: 18px; border-radius: 8px 8px 2px 2px; box-shadow: 0 0 12px var(--accent); }
+        .mark.chair i { width: 16px; height: 10px; border-radius: 3px 3px 0 0; box-shadow: 0 8px 0 -4px var(--accent); }
+        .mark.plant i { width: 14px; height: 14px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+        .mark.books i { width: 16px; height: 12px; box-shadow: 0 -5px 0 -2px var(--accent), 0 5px 0 -2px var(--accent); }
+        .mark.table i { width: 20px; height: 4px; border-radius: 2px; box-shadow: 4px 8px 0 -2px var(--accent), 12px 8px 0 -2px var(--accent); }
+        .mark.speaker i { width: 14px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 3px var(--bg); }
+        .empty { margin: 0; color: var(--muted); font-size: 0.92rem; }
+        body.is-card .layout { grid-template-columns: 1fr; }
+        body.is-card .catalog, body.is-card header p, body.is-card .shelf h2 { display: none; }
+        body.is-card header { padding: 0.55rem 0.7rem; }
+        body.is-card header h1 { font-size: 1rem; }
+        body.is-card .shelf { padding: 0.45rem 0.7rem 0.7rem; }
+        body.is-card .board { padding: 0.55rem; gap: 0.4rem; }
+        body.is-card .shelf button { pointer-events: none; font-size: 0.78rem; padding: 0.35rem 0.5rem; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script src="/lib/react/react.production.min.js"></script>
+    <script src="/lib/react/react-dom.production.min.js"></script>
+    <script>
+        (function () {
+            var e = React.createElement;
+            var useState = React.useState;
+            var useEffect = React.useEffect;
+            var pieces = [
+                { id: "lamp", name: "Lamp", note: "Point light" },
+                { id: "chair", name: "Chair", note: "Seat mesh" },
+                { id: "plant", name: "Plant", note: "Instance" },
+                { id: "books", name: "Books", note: "List render" },
+                { id: "table", name: "Table", note: "Parent node" },
+                { id: "speaker", name: "Speaker", note: "Child node" }
+            ];
+            var card = location.search.indexOf("card=1") !== -1;
+            if (card) document.body.classList.add("is-card");
+
+            function Mark(props) {
+                return e("span", { className: "mark " + props.id, "aria-hidden": "true" }, e("i"));
+            }
+
+            function App() {
+                var state = useState(card ? ["lamp", "plant"] : ["lamp", "chair", "books"]);
+                var placed = state[0];
+                var setPlaced = state[1];
+
+                useEffect(function () {
+                    if (!card) return;
+                    var order = pieces.map(function (piece) { return piece.id; });
+                    var timer = window.setInterval(function () {
+                        setPlaced(function (list) {
+                            var next = order.filter(function (id) { return list.indexOf(id) === -1; })[0];
+                            if (next) return list.concat(next);
+                            return list.slice(0, 2);
+                        });
+                    }, 1600);
+                    return function () { window.clearInterval(timer); };
+                }, []);
+
+                function toggle(id) {
+                    setPlaced(function (list) {
+                        return list.indexOf(id) === -1 ? list.concat(id) : list.filter(function (item) { return item !== id; });
+                    });
+                }
+
+                return e("div", { className: "app" },
+                    e("header", null,
+                        e("div", null,
+                            e("h1", null, "Nook"),
+                            e("p", null, "Each piece is a component. The count is derived from state.")
+                        ),
+                        e("span", { className: "count" }, placed.length + " placed")
+                    ),
+                    e("div", { className: "layout" },
+                        e("div", { className: "catalog" },
+                            pieces.map(function (piece) {
+                                var on = placed.indexOf(piece.id) !== -1;
+                                return e("button", {
+                                    key: piece.id,
+                                    type: "button",
+                                    className: on ? "is-on" : "",
+                                    onClick: function () { toggle(piece.id); }
+                                }, piece.name, e("small", null, on ? "On the shelf" : piece.note));
+                            })
+                        ),
+                        e("section", { className: "shelf" },
+                            e("h2", null, "Shelf"),
+                            e("div", { className: "board" },
+                                placed.length
+                                    ? placed.map(function (id) {
+                                        var piece = pieces.filter(function (item) { return item.id === id; })[0];
+                                        return e("button", { key: id, type: "button", onClick: function () { toggle(id); } },
+                                            e(Mark, { id: id }),
+                                            piece.name
+                                        );
+                                    })
+                                    : e("p", { className: "empty" }, "The shelf is empty.")
+                            )
+                        )
+                    )
+                );
+            }
+
+            ReactDOM.createRoot(document.getElementById("root")).render(e(App));
+        })();
+    </script>
+</body>
+</html>

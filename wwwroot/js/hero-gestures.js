@@ -5,6 +5,27 @@
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) root.classList.add("is-reduced");
 
+    const foot = root.querySelector(".ghero__foot");
+    if (foot) {
+        foot.setAttribute("role", "button");
+        foot.tabIndex = 0;
+        foot.setAttribute("aria-label", "Continue down the page");
+        const goDown = function () {
+            const next = root.nextElementSibling;
+            if (!next) return;
+            const nav = document.querySelector(".navbar");
+            const navH = nav ? nav.offsetHeight : 0;
+            const top = next.getBoundingClientRect().top + window.scrollY - navH;
+            window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
+        };
+        foot.addEventListener("click", goDown);
+        foot.addEventListener("keydown", function (event) {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            goDown();
+        });
+    }
+
     const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
     const panels = Array.from(root.querySelectorAll("[data-gesture]"));
     let pointerUsed = false;
@@ -442,12 +463,30 @@
             }
         }
 
-        function aimNib(x, y, target) {
+        function aimNib(x, y, target, plant) {
             let delta = target - nibAngle;
             delta = Math.atan2(Math.sin(delta), Math.cos(delta));
-            nibAngle += delta * 0.38;
+            nibAngle += delta * (plant ? 0.85 : 0.38);
+            let x2 = x;
+            let y2 = y;
+            if (!plant) {
+                // Shaft stays parallel to the stroke, shifted onto the free side
+                // so the pencil rides beside the ink instead of covering it.
+                const beside = 14;
+                const travelX = -Math.sin(nibAngle);
+                const travelY = Math.cos(nibAngle);
+                x2 = x + travelY * beside;
+                y2 = y - travelX * beside;
+            }
             nib.hidden = false;
-            nib.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + nibAngle.toFixed(3) + "rad)";
+            nib.style.transform = "translate(" + x2.toFixed(1) + "px," + y2.toFixed(1) + "px) rotate(" + nibAngle.toFixed(3) + "rad)";
+        }
+
+        function lineAngle(phi) {
+            const sx = -Math.cos(phi) * 0.42;
+            const sy = -1 - Math.sin(phi) * 0.42;
+            const len = Math.hypot(sx, sy) || 1;
+            return Math.atan2(-sx / len, sy / len);
         }
 
         function placeNib(event) {
@@ -473,7 +512,7 @@
             const lane = panel.querySelector("[data-lane]");
             const stage = panel.querySelector(".gframe__stage");
             const laneRect = lane.getBoundingClientRect();
-            const y = laneRect.height > 2
+            const y = laneRect.width > 8
                 ? laneRect.top - rect.top + laneRect.height / 2
                 : rect.height * 0.34;
             let start = laneRect.left - rect.left;
@@ -586,7 +625,7 @@
             clearPortrait();
             const rect = size();
             if (rect.width < 20 || rect.height < 20) return;
-            paint(lockedLine(true), 3, "#E8B7B7");
+            paint(lockedLine(true), 1.5, "#E8B7B7");
             path.style.opacity = "";
             path.style.strokeDasharray = "none";
         }
@@ -776,7 +815,7 @@
             clearPortrait();
             const drawn = await straightFromMark(1500);
             if (!drawn || gen !== generation || drawing || panel.hidden) return;
-            paint(lockedLine(true), 3, "#E8B7B7");
+            paint(lockedLine(true), 1.5, "#E8B7B7");
             path.style.opacity = "";
             path.style.strokeDasharray = "none";
         }
@@ -792,7 +831,7 @@
             tip.setAttribute("r", "0");
             path.setAttribute("d", "M" + left.x.toFixed(1) + " " + lineY.toFixed(1) + " L" + right.x.toFixed(1) + " " + lineY.toFixed(1));
             path.setAttribute("stroke", "#FCF3EE");
-            path.setAttribute("stroke-width", "1.8");
+            path.setAttribute("stroke-width", "1.5");
             path.style.opacity = "1";
             path.style.filter = "";
             const span = Math.max(1, path.getTotalLength());
@@ -814,7 +853,8 @@
                     tip.setAttribute("cy", tipPt.y.toFixed(1));
                     tip.setAttribute("r", t < 1 ? "1.5" : "0");
                     if (t < 1) {
-                        aimNib(tipPt.x, tipPt.y, Math.atan2(tipPt.y - behind.y, tipPt.x - behind.x) - Math.PI / 2);
+                        const phi = Math.atan2(tipPt.y - behind.y, tipPt.x - behind.x);
+                        aimNib(tipPt.x, tipPt.y, lineAngle(phi), true);
                         requestAnimationFrame(step);
                         return;
                     }

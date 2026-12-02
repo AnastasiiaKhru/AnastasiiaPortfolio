@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#f3eee6"/>
+  <rect width="196" height="560" fill="#1c1915"/>
+  <text x="28" y="48" fill="#f3eee6" font-family="Georgia, serif" font-size="22">Fieldbook</text>
+  <text x="28" y="72" fill="#c8b8a2" font-family="Segoe UI, sans-serif" font-size="11" letter-spacing="1.5">PHP � MYSQL</text>
+  <rect x="20" y="104" width="156" height="32" rx="8" fill="#f3eee6"/>
+  <text x="36" y="125" fill="#1c1915" font-family="Segoe UI, sans-serif" font-size="13">Jobs</text>
+  <text x="36" y="168" fill="#f3eee6" font-family="Segoe UI, sans-serif" font-size="13">Clients</text>
+  <text x="36" y="204" fill="#f3eee6" font-family="Segoe UI, sans-serif" font-size="13">Invoices</text>
+  <rect x="220" y="28" width="652" height="504" rx="16" fill="#fffdf8"/>
+  <text x="248" y="72" fill="#1c1915" font-family="Georgia, serif" font-size="28">Open jobs</text>
+  <rect x="620" y="48" width="220" height="36" rx="18" fill="#1f6b4a"/>
+  <text x="678" y="71" fill="#f3eee6" font-family="Segoe UI, sans-serif" font-size="13">New job</text>
+  <rect x="248" y="108" width="592" height="36" fill="#efe8dc"/>
+  <text x="268" y="131" fill="#6b5e50" font-family="Segoe UI, sans-serif" font-size="12">CLIENT</text>
+  <text x="460" y="131" fill="#6b5e50" font-family="Segoe UI, sans-serif" font-size="12">WORK</text>
+  <text x="700" y="131" fill="#6b5e50" font-family="Segoe UI, sans-serif" font-size="12">STATUS</text>
+  <text x="268" y="180" fill="#1c1915" font-family="Segoe UI, sans-serif" font-size="14">Harrow Studio</text>
+  <text x="460" y="180" fill="#1c1915" font-family="Segoe UI, sans-serif" font-size="14">Brand site</text>
+  <rect x="688" y="160" width="86" height="26" rx="13" fill="#e5f2ea"/>
+  <text x="708" y="178" fill="#1f6b4a" font-family="Segoe UI, sans-serif" font-size="12">Active</text>
+  <text x="268" y="228" fill="#1c1915" font-family="Segoe UI, sans-serif" font-size="14">Lumen Clinic</text>
+  <text x="460" y="228" fill="#1c1915" font-family="Segoe UI, sans-serif" font-size="14">Booking form</text>
+  <rect x="688" y="208" width="100" height="26" rx="13" fill="#f6ead2"/>
+  <text x="704" y="226" fill="#8a5a12" font-family="Segoe UI, sans-serif" font-size="12">Review</text>
+  <text x="268" y="276" fill="#1c1915" font-family="Segoe UI, sans-serif" font-size="14">North Pier</text>
+  <text x="460" y="276" fill="#1c1915" font-family="Segoe UI, sans-serif" font-size="14">Menu page</text>
+  <rect x="688" y="256" width="92" height="26" rx="13" fill="#ece7f4"/>
+  <text x="704" y="274" fill="#4c3d78" font-family="Segoe UI, sans-serif" font-size="12">Queued</text>
+</svg>

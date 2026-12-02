@@ -958,22 +958,67 @@ a:hover {
 .project-card__head {
     display: flex;
     align-items: center;
-    gap: var(--spacing-4);
+    justify-content: space-between;
+    gap: 0.75rem;
     margin-bottom: var(--spacing-3);
 }
 
-.project-card__num {
-    font-size: var(--font-size-sm);
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
+.project-card__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    flex: 0 0 auto;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--paper, #fcf3ee);
+}
+
+.project-card__status i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #e8b7b7;
+    box-shadow: 0 0 0 0 rgba(232, 183, 183, 0.55);
+    animation: card-online 1.8s ease-out infinite;
+}
+
+@keyframes card-online {
+    70% { box-shadow: 0 0 0 7px rgba(232, 183, 183, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(232, 183, 183, 0); }
 }
 
 .project-card__meta {
-    font-size: var(--font-size-sm);
-    color: var(--mid-grey);
-    font-weight: 500;
+    margin-left: auto;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--mauve, #c4a4ae);
+    text-align: right;
+}
+
+.project-card--playzone .project-card__title {
+    display: flex;
+    align-items: flex-start;
+    align-self: start;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin-top: 0;
+    overflow: visible;
+    white-space: nowrap;
+    font-size: clamp(1.02rem, 0.92rem + 0.35vw, 1.28rem);
+    -webkit-line-clamp: unset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card__status i {
+        animation: none;
+    }
 }
 
 .project-card__title {
@@ -3179,6 +3224,7 @@ textarea:focus-visible {
 .project-card--wp-default { --wp-accent: #0073aa; --wp-accent-muted: rgba(0, 115, 170, 0.09); --wp-accent-border: rgba(0, 115, 170, 0.22); }
 .project-card--wp-lifestyle { --wp-accent: #d97706; --wp-accent-muted: rgba(217, 119, 6, 0.08); --wp-accent-border: rgba(217, 119, 6, 0.2); }
 .project-card--wp-wellness { --wp-accent: #059669; --wp-accent-muted: rgba(5, 150, 105, 0.09); --wp-accent-border: rgba(5, 150, 105, 0.2); }
+.project-card--playzone { --wp-accent: #e10600; --wp-accent-muted: rgba(225, 6, 0, 0.1); --wp-accent-border: rgba(225, 6, 0, 0.28); }
 
 .project-card--wordpress::before {
     content: '';
@@ -3893,4 +3939,204 @@ body.motion-enabled::after {
 .project-card--wordpress:has(img[src*="fieldbook-card"]) .project-preview__frame-wrap--wp-img:hover .wp-preview__img,
 .project-card--wordpress:has(img[src*="oak-ember-card"]) .project-preview__frame-wrap--wp-img:hover .wp-preview__img {
     transform: none;
+}
+
+.project-card--playzone .preview-cta--wp {
+    background: #e10600 !important;
+    color: #fff !important;
+    border-radius: 0;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    box-shadow: none;
+}
+
+.project-card--playzone .preview-cta--wp:hover {
+    background: #9d0700 !important;
+    color: #fff !important;
+}
+
+.pz-cover {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 70%, rgba(255, 70, 130, 0.22), transparent 46%),
+        #07060a;
+}
+
+.pz-cover__ribbon {
+    position: absolute;
+    width: 140%;
+    height: 28%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(255, 170, 200, 0.55), rgba(255, 80, 140, 0.15), transparent);
+    filter: blur(10px);
+    opacity: 0.7;
+    animation: pz-ribbon 9s ease-in-out infinite;
+}
+
+.pz-cover__ribbon--l { top: -8%; left: -40%; transform: rotate(-18deg); }
+.pz-cover__ribbon--r { bottom: -6%; right: -46%; animation-delay: -4s; transform: rotate(16deg); }
+
+.pz-cover__stage {
+    position: absolute;
+    inset: 8% 8% 18%;
+    display: grid;
+    place-items: center;
+    perspective: 700px;
+}
+
+.pz-cover__slab {
+    position: relative;
+    width: min(86%, 460px);
+    height: 78%;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 190, 210, 0.16), rgba(20, 8, 16, 0.45) 42%, rgba(8, 6, 10, 0.72));
+    border: 1px solid rgba(255, 210, 225, 0.45);
+    box-shadow:
+        0 0 0 1px rgba(255, 120, 160, 0.25),
+        0 18px 40px rgba(0, 0, 0, 0.45),
+        inset 0 0 30px rgba(255, 120, 160, 0.12);
+    transform: rotateX(16deg) rotateY(-12deg);
+    overflow: hidden;
+    animation: pz-slab 8s ease-in-out infinite;
+}
+
+.pz-cover__floor {
+    position: absolute;
+    inset: 42% -10% -20%;
+    background:
+        linear-gradient(rgba(255, 180, 200, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 180, 200, 0.18) 1px, transparent 1px);
+    background-size: 22px 22px;
+    transform: perspective(200px) rotateX(58deg);
+    mask-image: linear-gradient(transparent, #000 30%);
+}
+
+.pz-cover__mark {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    width: 16px;
+    height: 16px;
+    background:
+        linear-gradient(#f3c0d0 50%, transparent 50%),
+        linear-gradient(90deg, #f3c0d0 50%, transparent 50%);
+    background-size: 8px 8px;
+    opacity: 0.85;
+}
+
+.pz-cover__glow {
+    position: absolute;
+    left: 42%;
+    top: 36%;
+    width: 90px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 70, 140, 0.9);
+    filter: blur(16px);
+    animation: pz-glow 2.8s ease-in-out infinite;
+}
+
+.pz-cube,
+.pz-float {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background: linear-gradient(145deg, rgba(255, 230, 240, 0.75), rgba(255, 90, 150, 0.28) 42%, rgba(40, 8, 20, 0.45));
+    border: 1px solid rgba(255, 230, 240, 0.7);
+    box-shadow: 0 0 14px rgba(255, 80, 140, 0.55), inset 0 0 6px rgba(255, 255, 255, 0.45);
+}
+
+.pz-cube--1 { left: 30%; top: 58%; }
+.pz-cube--2 { left: 40%; top: 48%; width: 24px; height: 24px; animation-delay: -0.4s; }
+.pz-cube--3 { left: 50%; top: 40%; width: 30px; height: 30px; }
+.pz-cube--4 { left: 60%; top: 48%; width: 24px; height: 24px; }
+.pz-cube--5 { left: 68%; top: 58%; animation-delay: -0.8s; }
+.pz-cube--6 { left: 44%; top: 32%; width: 18px; height: 18px; }
+.pz-cube--7 { left: 54%; top: 30%; animation-delay: -1.2s; }
+
+.pz-cube { animation: pz-cube 3.4s ease-in-out infinite; }
+
+.pz-float { animation: pz-float 5.5s ease-in-out infinite; }
+.pz-float--1 { left: 6%; top: 58%; width: 22px; height: 22px; }
+.pz-float--2 { right: 8%; top: 18%; width: 16px; height: 16px; animation-delay: -1.6s; }
+.pz-float--3 { right: 14%; bottom: 16%; width: 26px; height: 26px; animation-delay: -3s; }
+
+@keyframes pz-ribbon {
+    50% { transform: translateX(8%) rotate(-10deg); }
+}
+
+@keyframes pz-slab {
+    50% { transform: rotateX(14deg) rotateY(-8deg) translateY(-4px); }
+}
+
+@keyframes pz-glow {
+    50% { opacity: 0.35; transform: scale(1.25); }
+}
+
+@keyframes pz-cube {
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes pz-float {
+    50% { transform: translateY(-12px) rotate(16deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pz-cover__ribbon,
+    .pz-cover__slab,
+    .pz-cover__glow,
+    .pz-cube,
+    .pz-float { animation: none; }
+}
+
+.pz-card-hud {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.7rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.28rem 0.5rem 0.22rem;
+    background: rgba(9, 9, 9, 0.78);
+    color: #f3f0e8;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.pz-card-hud b {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.aurora-live,
+.pz-live,
+.nook-live {
+    background: #101218;
+}
+
+.aurora-live iframe,
+.pz-live iframe,
+.nook-live iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+}
+
+.aurora-live .project-preview__img-link,
+.pz-live .project-preview__img-link,
+.nook-live .project-preview__img-link {
+    z-index: 2;
+    background: transparent;
 }

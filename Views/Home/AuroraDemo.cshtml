@@ -16,7 +16,9 @@
         .stage {
             position: relative;
             height: 100%;
+            height: 100dvh;
             min-height: 100vh;
+            min-height: 100dvh;
             overflow: hidden;
             background: #05060a url("/images/aurora/poster-scene.jpg") center 42% / cover no-repeat;
         }
@@ -87,16 +89,48 @@
             font-family: Oswald, sans-serif;
             letter-spacing: 0.12em;
         }
-        .feed {
+        .log {
             align-self: center;
             margin-top: 0.45rem;
-            padding: 0.22rem 0.7rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.22rem;
+            width: min(28rem, 100%);
+        }
+        .log span {
+            padding: 0.18rem 0.7rem;
             border-radius: 999px;
             background: rgba(0, 0, 0, 0.55);
             text-align: center;
             font-size: 0.75rem;
             color: rgba(255, 255, 255, 0.92);
         }
+        .log span.a { box-shadow: inset 3px 0 0 #ef4444; }
+        .log span.b { box-shadow: inset 3px 0 0 #60a5fa; }
+        .winner {
+            position: absolute;
+            left: 50%;
+            top: 46%;
+            z-index: 3;
+            transform: translate(-50%, -50%);
+            min-width: 12rem;
+            padding: 0.75rem 1rem;
+            background: rgba(0, 0, 0, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-family: Oswald, sans-serif;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-align: center;
+        }
+        .winner[hidden] { display: none; }
+        body.is-card .alisa,
+        body.is-card .gifts,
+        body.is-card .note { display: none; }
+        body.is-card .banners,
+        body.is-card .orb,
+        body.is-card .log { display: none; }
+        body.is-card .hud { padding: 0.55rem 0.6rem; }
+        body.is-card .winner { display: none !important; }
         .gifts {
             margin-top: auto;
             display: flex;
@@ -134,15 +168,148 @@
             font-size: 0.72rem;
             line-height: 1.25;
         }
+        .crowd { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+        .squad {
+            position: absolute;
+            top: 34%;
+            bottom: 16%;
+            width: 44%;
+        }
+        .squad.a { left: 0; }
+        .squad.b { right: 0; }
+        .flyer {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .squad.b .flyer { flex-direction: row-reverse; }
+        .ring {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: conic-gradient(from -90deg, #ef4444 calc(var(--life) * 1%), rgba(255, 255, 255, 0.22) 0);
+        }
+        .squad.b .ring { background: conic-gradient(from -90deg, #60a5fa calc(var(--life) * 1%), rgba(255, 255, 255, 0.22) 0); }
+        .face {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex: none;
+            background: #111;
+            border: 2px solid #05060a;
+        }
+        .face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .flyer.down { opacity: 0.35; }
+        .flyer b {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-shadow: 0 1px 6px #000;
+        }
+        .squad.a.ahead .ring,
+        .squad.a.won .ring { box-shadow: 0 0 16px #ef4444; }
+        .squad.b.ahead .ring,
+        .squad.b.won .ring { box-shadow: 0 0 16px #60a5fa; }
+        .squad.won .flyer { animation-duration: 0.8s; }
+        .flyer.strike .face { animation: strike-a 0.7s ease; }
+        .squad.b .flyer.strike .face { animation-name: strike-b; }
+        .spark {
+            position: absolute;
+            left: 1.1rem;
+            top: 0;
+            font-style: normal;
+            font-size: 1rem;
+            animation: spark-a 0.75s ease forwards;
+        }
+        .squad.b .spark { left: auto; right: 1.1rem; animation-name: spark-b; }
+        @@keyframes fly-a {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(12px, -14px); }
+        }
+        @@keyframes fly-b {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-12px, -14px); }
+        }
+        @@keyframes strike-a {
+            0% { transform: translateX(0) scale(1); }
+            40% { transform: translateX(42px) scale(1.14); }
+            100% { transform: translateX(0) scale(1); }
+        }
+        @@keyframes strike-b {
+            0% { transform: translateX(0) scale(1); }
+            40% { transform: translateX(-42px) scale(1.14); }
+            100% { transform: translateX(0) scale(1); }
+        }
+        @@keyframes spark-a {
+            to { transform: translate(64px, -18px); opacity: 0; }
+        }
+        @@keyframes spark-b {
+            to { transform: translate(-64px, -18px); opacity: 0; }
+        }
+        body.is-card .squad {
+            top: 48%;
+            bottom: 2%;
+            width: 46%;
+        }
+        body.is-card .flyer { margin: 0 !important; }
+        body.is-card .ring { width: 32px; height: 32px; }
+        body.is-card .face { width: 26px; height: 26px; }
+        body.is-card .flyer b,
+        body.is-card .spark { display: none; }
+        .fight {
+            display: grid;
+            grid-template-columns: auto minmax(8rem, 1fr) auto;
+            gap: 0.6rem;
+            align-items: center;
+            margin-top: 0.45rem;
+        }
+        .hp { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.86); }
+        .hp b { font-family: Oswald, sans-serif; font-size: 1.15rem; letter-spacing: 0; margin-left: 0.3rem; color: #fff; }
+        .hp.right { text-align: right; }
+        .territory { position: relative; height: 0.85rem; border-radius: 999px; overflow: hidden; background: #1d4ed8; }
+        .territory i { display: block; height: 100%; width: 50%; background: #ef4444; }
+        .territory em {
+            position: absolute; inset: 0; display: grid; place-items: center;
+            font-size: 0.58rem; font-style: normal; letter-spacing: 0.14em; text-transform: uppercase;
+        }
+        .tag { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+        .bolt {
+            position: absolute; z-index: 5; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+            border-radius: 50%; pointer-events: none; background: #fff;
+        }
+        .bolt.a { box-shadow: 0 0 0 3px #ef4444, 0 0 18px 6px #ef4444; }
+        .bolt.b { box-shadow: 0 0 0 3px #60a5fa, 0 0 18px 6px #60a5fa; }
+        .flyer.hit .face { filter: brightness(2.4); }
+        body.is-card .tag, body.is-card .territory em { display: none; }
+        body.is-card .fight { margin-top: 0.25rem; }
         @@media (max-width: 700px) {
-            .banners { display: none; }
+            .hud { padding: max(0.55rem, env(safe-area-inset-top)) 0.65rem max(0.5rem, env(safe-area-inset-bottom)); }
+            body:not(.is-card) .banners { display: grid; gap: 0.28rem; margin-top: 0.35rem; }
+            body:not(.is-card) .ribbon { font-size: 0.62rem; padding: 0.28rem 0.4rem; }
+            body:not(.is-card) .sign { font-size: 0.82rem; }
             .alisa { display: none; }
+            body:not(.is-card) .ring { width: 44px; height: 44px; }
+            body:not(.is-card) .face { width: 36px; height: 36px; }
+            body:not(.is-card) .squad { width: 48%; top: 40%; bottom: 18%; }
+            .flyer, .squad.b .flyer { flex-direction: column; align-items: center; gap: 0.12rem; }
+            .flyer b { font-size: 0.62rem; max-width: 4.6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .log { width: 100%; }
+            .gifts { gap: 0.35rem; }
+            .gifts button { padding: 0.42rem 0.6rem; font-size: 0.74rem; }
+            .note { font-size: 0.68rem; }
+            .bar { height: 1.35rem; }
+            .bar b { font-size: 0.68rem; }
+            .tag { font-size: 0.62rem; }
         }
     </style>
 </head>
 <body>
     <div class="stage">
         <div class="shade"></div>
+        <div class="crowd" id="crowd"></div>
         <div class="alisa">
             <img src="/images/aurora/alisa-sticker.png" alt="" />
             <p>Hi! I'm Alisa<br />I built this game!</p>
@@ -151,68 +318,343 @@
             <div class="meters">
                 <div class="meter">
                     <span class="orb" aria-hidden="true">🧻</span>
-                    <div class="bar red"><i id="redBar"></i><b id="redLabel">62.00%</b></div>
+                    <span class="tag">Score</span>
+                    <div class="bar red"><i id="redBar"></i><b id="redLabel">50.00%</b></div>
                 </div>
                 <div class="vs"><span>👑</span>VS</div>
                 <div class="meter right">
                     <span class="orb" aria-hidden="true">📵</span>
-                    <div class="bar blue"><i id="blueBar"></i><b id="blueLabel">48.00%</b></div>
+                    <span class="tag">Score</span>
+                    <div class="bar blue"><i id="blueBar"></i><b id="blueLabel">50.00%</b></div>
                 </div>
+            </div>
+            <div class="fight">
+                <p class="hp">Health <b id="redHp">100</b></p>
+                <div class="territory"><i id="territory"></i><em>Territory</em></div>
+                <p class="hp right">Health <b id="blueHp">100</b></p>
             </div>
             <div class="banners">
                 <p class="ribbon">A · No toilet paper<br />for a month</p>
                 <p class="sign">Would you<br />rather?</p>
                 <p class="ribbon blue">No phone<br />for a month · B</p>
             </div>
-            <p class="timer" id="timer">02:00</p>
-            <p class="feed" id="feed">Send a gift to move the match.</p>
+            <p class="timer" id="timer">00:22</p>
+            <div class="log" id="log" aria-live="polite"></div>
+            <p class="winner" id="winner" hidden></p>
             <div class="gifts">
-                <button type="button" data-team="red" data-hit="6">Rose · red</button>
-                <button type="button" data-team="red" data-hit="14">Galaxy · red</button>
-                <button type="button" class="blue" data-team="blue" data-hit="6">Rose · blue</button>
-                <button type="button" class="blue" data-team="blue" data-hit="14">Galaxy · blue</button>
+                <button type="button" data-team="red" data-kind="chat" data-hit="3">!a</button>
+                <button type="button" data-team="red" data-kind="Rose" data-hit="6">Rose · A</button>
+                <button type="button" data-team="red" data-kind="Galaxy" data-hit="14">Galaxy · A</button>
+                <button type="button" class="blue" data-team="blue" data-kind="chat" data-hit="3">!b</button>
+                <button type="button" class="blue" data-team="blue" data-kind="Rose" data-hit="6">Rose · B</button>
+                <button type="button" class="blue" data-team="blue" data-kind="Galaxy" data-hit="14">Galaxy · B</button>
             </div>
-            <p class="note">This demo does not simulate viewers. On TikTok Live, gift events and chat commands do this through the connector.</p>
+            <p class="note">Comment !a or !b, or send a gift. The shot flies at the other side and moves score, territory, and health.</p>
         </div>
     </div>
     <script>
-        var red = 62;
-        var blue = 48;
-        var left = 120;
+        if (location.search.indexOf("card=1") !== -1) document.body.classList.add("is-card");
+
+        var viewers = [
+            { name: "mira", team: "red", life: 100 },
+            { name: "june", team: "blue", life: 100 },
+            { name: "kai", team: "red", life: 100 },
+            { name: "nova", team: "blue", life: 100 },
+            { name: "leo", team: "red", life: 100 },
+            { name: "sora", team: "blue", life: 100 },
+            { name: "ash", team: "red", life: 100 },
+            { name: "remy", team: "blue", life: 100 }
+        ];
+        var actions = [
+            { kind: "chat", hit: 3 },
+            { kind: "chat", hit: 3 },
+            { kind: "Rose", hit: 6 },
+            { kind: "Rose", hit: 6 },
+            { kind: "Galaxy", hit: 14 }
+        ];
+        var red = 50;
+        var blue = 50;
+        var redHp = 100;
+        var blueHp = 100;
+        var territory = 50;
+        var left = 22;
+        var holding = false;
+        var lines = [];
         var redBar = document.getElementById("redBar");
         var blueBar = document.getElementById("blueBar");
         var redLabel = document.getElementById("redLabel");
         var blueLabel = document.getElementById("blueLabel");
         var timer = document.getElementById("timer");
+        var log = document.getElementById("log");
+        var winner = document.getElementById("winner");
+        var redHpEl = document.getElementById("redHp");
+        var blueHpEl = document.getElementById("blueHp");
+        var territoryEl = document.getElementById("territory");
+        function buildCrowd() {
+            var root = document.getElementById("crowd");
+            ["red", "blue"].forEach(function (team) {
+                var squad = document.createElement("div");
+                squad.className = "squad " + (team === "red" ? "a" : "b");
+                viewers.filter(function (viewer) { return viewer.team === team; }).forEach(function (viewer, index) {
+                    var flyer = document.createElement("div");
+                    flyer.className = "flyer";
+                    flyer.dataset.name = viewer.name;
+                    flyer.style.left = (8 + (index % 2) * 34) + "%";
+                    flyer.style.top = (8 + Math.floor(index / 2) * 40) + "%";
+                    var who = document.createElement("div");
+                    who.className = "who";
+                    var ring = document.createElement("div");
+                    ring.className = "ring";
+                    ring.style.setProperty("--life", "100");
+                    var face = document.createElement("div");
+                    face.className = "face";
+                    var photo = document.createElement("img");
+                    photo.src = "/images/aurora/avatars/" + viewer.name + ".jpg";
+                    photo.alt = "";
+                    face.appendChild(photo);
+                    ring.appendChild(face);
+                    who.appendChild(ring);
+                    var name = document.createElement("b");
+                    name.textContent = viewer.name;
+                    flyer.appendChild(who);
+                    flyer.appendChild(name);
+                    squad.appendChild(flyer);
+                });
+                root.appendChild(squad);
+            });
+        }
+
+        function person(name) {
+            for (var i = 0; i < viewers.length; i++) if (viewers[i].name === name) return viewers[i];
+            return null;
+        }
+
+        function shoot(name, team, amount) {
+            var flyer = document.querySelector('.flyer[data-name="' + name + '"]');
+            if (!flyer || flyer.classList.contains("down")) return;
+            flyer.classList.remove("strike");
+            void flyer.offsetWidth;
+            flyer.classList.add("strike");
+            var face = flyer.querySelector(".face");
+            var stage = document.querySelector(".stage");
+            var from = face.getBoundingClientRect();
+            var box = stage.getBoundingClientRect();
+            var foes = [].slice.call(document.querySelectorAll(team === "red" ? ".squad.b .flyer" : ".squad.a .flyer")).filter(function (node) {
+                return !node.classList.contains("down");
+            });
+            if (!foes.length) return;
+            var foe = foes[Math.floor(Math.random() * foes.length)];
+            var foeFace = foe.querySelector(".face");
+            var to = foeFace.getBoundingClientRect();
+            var bolt = document.createElement("i");
+            bolt.className = "bolt " + (team === "red" ? "a" : "b");
+            var x = from.left + from.width / 2 - box.left;
+            var y = from.top + from.height / 2 - box.top;
+            bolt.style.left = x + "px";
+            bolt.style.top = y + "px";
+            stage.appendChild(bolt);
+            var dx = (to.left + to.width / 2 - box.left) - x;
+            var dy = (to.top + to.height / 2 - box.top) - y;
+            var flight = bolt.animate([
+                { transform: "translate(0,0)" },
+                { transform: "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)" }
+            ], { duration: 480, easing: "linear" });
+            flight.onfinish = function () {
+                bolt.remove();
+                var hitPerson = person(foe.dataset.name);
+                if (hitPerson) hitPerson.life = Math.max(0, hitPerson.life - amount);
+                foe.classList.remove("hit");
+                void foe.offsetWidth;
+                foe.classList.add("hit");
+                if (hitPerson && hitPerson.life <= 0) foe.classList.add("down");
+                paint();
+                var redLeft = viewers.some(function (v) { return v.team === "red" && v.life > 0; });
+                var blueLeft = viewers.some(function (v) { return v.team === "blue" && v.life > 0; });
+                if (!holding && (!redLeft || !blueLeft)) finishRound();
+            };
+        }
+
         function paint() {
-            redBar.style.width = red + "%";
-            blueBar.style.width = blue + "%";
+            redBar.style.width = Math.max(0, Math.min(100, red)) + "%";
+            blueBar.style.width = Math.max(0, Math.min(100, blue)) + "%";
             redLabel.textContent = red.toFixed(2) + "%";
             blueLabel.textContent = blue.toFixed(2) + "%";
-        }
-        paint();
-        var feed = document.getElementById("feed");
-        document.querySelectorAll(".gifts button").forEach(function (button) {
-            button.addEventListener("click", function () {
-                var hit = Number(button.getAttribute("data-hit"));
-                var team = button.getAttribute("data-team");
-                if (team === "red") {
-                    red = Math.min(100, red + hit);
-                    blue = Math.max(0, blue - hit * 0.35);
-                } else {
-                    blue = Math.min(100, blue + hit);
-                    red = Math.max(0, red - hit * 0.35);
-                }
-                paint();
-                feed.textContent = button.textContent.trim() + " moved the match.";
-            });
-        });
-        setInterval(function () {
-            if (left <= 0) return;
-            left -= 1;
             var m = String(Math.floor(left / 60)).padStart(2, "0");
             var s = String(left % 60).padStart(2, "0");
             timer.textContent = m + ":" + s;
+            var redLives = viewers.filter(function (v) { return v.team === "red"; });
+            var blueLives = viewers.filter(function (v) { return v.team === "blue"; });
+            redHp = redLives.reduce(function (sum, v) { return sum + v.life; }, 0) / redLives.length;
+            blueHp = blueLives.reduce(function (sum, v) { return sum + v.life; }, 0) / blueLives.length;
+            redHpEl.textContent = String(Math.round(redHp));
+            blueHpEl.textContent = String(Math.round(blueHp));
+            viewers.forEach(function (v) {
+                var ring = document.querySelector('.flyer[data-name="' + v.name + '"] .ring');
+                if (ring) ring.style.setProperty("--life", String(v.life));
+            });
+            territoryEl.style.width = Math.max(0, Math.min(100, territory)) + "%";
+            var squadA = document.querySelector(".squad.a");
+            var squadB = document.querySelector(".squad.b");
+            if (squadA) {
+                squadA.classList.toggle("ahead", red > blue);
+                squadB.classList.toggle("ahead", blue > red);
+            }
+        }
+
+        function pushLine(team, text) {
+            lines.unshift({ team: team, text: text });
+            lines = lines.slice(0, 3);
+            log.innerHTML = lines.map(function (line) {
+                return "<span class=\"" + (line.team === "red" ? "a" : "b") + "\">" + line.text + "</span>";
+            }).join("");
+        }
+
+        function hit(team, amount, text, who) {
+            if (holding) return;
+            if (team === "red") {
+                red = Math.min(100, red + amount);
+                blue = Math.max(0, blue - amount * 0.35);
+                territory = Math.min(100, territory + amount * 0.7);
+            } else {
+                blue = Math.min(100, blue + amount);
+                red = Math.max(0, red - amount * 0.35);
+                territory = Math.max(0, territory - amount * 0.7);
+            }
+            pushLine(team, text);
+            if (who) shoot(who, team, amount);
+            paint();
+        }
+
+        function finishRound() {
+            holding = true;
+            var side = "Draw";
+            if (blueHp <= 0 && redHp > 0) side = "A takes the round";
+            else if (redHp <= 0 && blueHp > 0) side = "B takes the round";
+            else if (red > blue) side = "A takes the round";
+            else if (blue > red) side = "B takes the round";
+            var card = document.body.classList.contains("is-card");
+            if (!card) {
+                winner.hidden = false;
+                winner.textContent = side;
+            }
+            document.querySelectorAll(".squad").forEach(function (squad) { squad.classList.remove("won"); });
+            if (side.indexOf("A") === 0) document.querySelector(".squad.a").classList.add("won");
+            if (side.indexOf("B") === 0) document.querySelector(".squad.b").classList.add("won");
+            window.setTimeout(function () {
+                red = 50;
+                blue = 50;
+                viewers.forEach(function (v) { v.life = 100; });
+                territory = 50;
+                left = 22;
+                holding = false;
+                winner.hidden = true;
+                document.querySelectorAll(".flyer").forEach(function (flyer) { flyer.classList.remove("down", "hit"); });
+                document.querySelectorAll(".squad").forEach(function (squad) { squad.classList.remove("won"); });
+                lines = [];
+                log.innerHTML = "";
+                pushLine("red", "Same rule. Viewers are in.");
+                paint();
+            }, card ? 700 : 2600);
+        }
+
+        function drift() {
+            var phone = window.matchMedia("(max-width: 700px)").matches;
+            var xLo = 4;
+            var xHi = phone ? 74 : 56;
+            var yLo = 2;
+            var yHi = phone ? 82 : 74;
+            var movers = [].map.call(document.querySelectorAll(".flyer"), function (flyer, index) {
+                var angle = Math.random() * Math.PI * 2;
+                var speed = 14 + Math.random() * 6;
+                return {
+                    el: flyer,
+                    x: parseFloat(flyer.style.left) || (10 + index * 8),
+                    y: parseFloat(flyer.style.top) || (12 + index * 12),
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed
+                };
+            });
+            var last = performance.now();
+            function step(now) {
+                var dt = Math.min(0.04, (now - last) / 1000);
+                last = now;
+                movers.forEach(function (mover) {
+                    if (mover.el.classList.contains("down")) return;
+                    mover.vx += (Math.random() - 0.5) * 8 * dt;
+                    mover.vy += (Math.random() - 0.5) * 8 * dt;
+                    var pace = Math.hypot(mover.vx, mover.vy) || 1;
+                    if (pace > 18) {
+                        mover.vx = mover.vx / pace * 18;
+                        mover.vy = mover.vy / pace * 18;
+                    }
+                    mover.x += mover.vx * dt;
+                    mover.y += mover.vy * dt;
+                    if (mover.x < xLo || mover.x > xHi) {
+                        mover.vx = -mover.vx;
+                        mover.x = Math.max(xLo, Math.min(xHi, mover.x));
+                    }
+                    if (mover.y < yLo || mover.y > yHi) {
+                        mover.vy = -mover.vy;
+                        mover.y = Math.max(yLo, Math.min(yHi, mover.y));
+                    }
+                });
+                for (var i = 0; i < movers.length; i++) {
+                    for (var j = i + 1; j < movers.length; j++) {
+                        if (movers[i].el.parentElement !== movers[j].el.parentElement) continue;
+                        if (movers[i].el.classList.contains("down") || movers[j].el.classList.contains("down")) continue;
+                        var dx = movers[j].x - movers[i].x;
+                        var dy = movers[j].y - movers[i].y;
+                        if (Math.abs(dx) < 20 && Math.abs(dy) < 18) {
+                            var pushX = dx === 0 ? 0.8 : (dx > 0 ? 0.7 : -0.7);
+                            var pushY = dy === 0 ? 0.5 : (dy > 0 ? 0.45 : -0.45);
+                            movers[i].x -= pushX;
+                            movers[j].x += pushX;
+                            movers[i].y -= pushY;
+                            movers[j].y += pushY;
+                        }
+                    }
+                }
+                movers.forEach(function (mover) {
+                    mover.x = Math.max(xLo, Math.min(xHi, mover.x));
+                    mover.y = Math.max(yLo, Math.min(yHi, mover.y));
+                    mover.el.style.left = mover.x.toFixed(2) + "%";
+                    mover.el.style.top = mover.y.toFixed(2) + "%";
+                });
+            }
+            setInterval(function () { step(performance.now()); }, 32);
+        }
+
+        buildCrowd();
+        drift();
+        paint();
+        pushLine("red", "Live is open. Viewers are fighting.");
+
+        document.querySelectorAll(".gifts button").forEach(function (button) {
+            button.addEventListener("click", function () {
+                var team = button.getAttribute("data-team");
+                var kind = button.getAttribute("data-kind");
+                var amount = Number(button.getAttribute("data-hit"));
+                var said = kind === "chat" ? (team === "red" ? "!a" : "!b") : kind;
+                var mates = viewers.filter(function (viewer) { return viewer.team === team && viewer.life > 0; });
+                if (!mates.length) return;
+                var mate = mates[Math.floor(Math.random() * mates.length)];
+                hit(team, amount, "You commented " + said + " and shot " + (team === "red" ? "B" : "A"), mate.name);
+            });
+        });
+
+        setInterval(function () {
+            if (holding) return;
+            if (left <= 0) {
+                finishRound();
+                return;
+            }
+            left -= 1;
+            var alive = viewers.filter(function (v) { return v.life > 0; });
+            if (!alive.length) { finishRound(); return; }
+            var viewer = alive[Math.floor(Math.random() * alive.length)];
+            var action = actions[Math.floor(Math.random() * actions.length)];
+            var said = action.kind === "chat" ? (viewer.team === "red" ? "!a" : "!b") : action.kind;
+            hit(viewer.team, action.hit, viewer.name + " commented " + said + " and shot " + (viewer.team === "red" ? "B" : "A"), viewer.name);
         }, 1000);
     </script>
 </body>

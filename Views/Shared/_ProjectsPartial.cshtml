@@ -1,115 +1,97 @@
-<section class="projects-page section-padding">
+            <section class="projects-page section-padding">
     <div class="projects-grid" id="projectsGrid">
-        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="0" data-category="fullstack">
+        <article class="project-card-modern project-card--wordpress project-card--playzone" data-project="0" data-category="game fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">1</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">DIVI</span> WordPress</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">WebGL / Canvas</span>
             </div>
-            <h2 class="project-card__title">Fieldbook</h2>
+            <h2 class="project-card__title">PlayZone Interactive Arcade</h2>
             <div class="project-card__preview project-card__preview--wp">
-                <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-consult project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="FieldbookDemo" class="project-preview__img-link" title="Open Fieldbook demo">
-                        <img src="~/images/php/fieldbook-card.jpg" asp-append-version="true" alt="Fieldbook PHP job desk" class="wp-preview__img" />
-                        <div class="wp-preview__overlay">
-                            <span class="wp-preview__domain">fieldbook.demo</span>
-                            <div class="wp-dots"><span></span><span></span><span></span></div>
-                        </div>
+                <div class="project-preview__frame-wrap project-preview__frame-wrap--img project-preview__frame-wrap--wp-img">
+                    <a href="/PlayZone" class="project-preview__img-link" title="Open PlayZone" aria-label="Open PlayZone">
+                        <span class="pz-cover" aria-hidden="true">
+                            <span class="pz-cover__ribbon pz-cover__ribbon--l"></span>
+                            <span class="pz-cover__ribbon pz-cover__ribbon--r"></span>
+                            <span class="pz-cover__stage">
+                                <span class="pz-cover__slab">
+                                    <span class="pz-cover__floor"></span>
+                                    <span class="pz-cover__glow"></span>
+                                    <span class="pz-cube pz-cube--1"></span>
+                                    <span class="pz-cube pz-cube--2"></span>
+                                    <span class="pz-cube pz-cube--3"></span>
+                                    <span class="pz-cube pz-cube--4"></span>
+                                    <span class="pz-cube pz-cube--5"></span>
+                                    <span class="pz-cube pz-cube--6"></span>
+                                    <span class="pz-cube pz-cube--7"></span>
+                                </span>
+                            </span>
+                            <span class="pz-float pz-float--1"></span>
+                            <span class="pz-float pz-float--2"></span>
+                            <span class="pz-float pz-float--3"></span>
+                        </span>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="FieldbookDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a href="/PlayZone" class="preview-cta preview-cta--wp">Play</a>
                 </div>
             </div>
-            <p class="project-card__summary">A studio desk for jobs, clients, and invoices.</p>
-            <p class="project-card__desc">Built with Divi. Search the board, filter by status, and add, edit, or delete a job, a client, or an invoice.</p>
+            <p class="project-card__summary">3D WebGL maze and a Canvas board, one shell.</p>
+            <p class="project-card__desc">Three.js scene plus a real-time Canvas loop. Input, collision, and score state stay in the browser. Finish times and snake scores post to ASP.NET Core and MongoDB.</p>
             <div class="project-card__backend" aria-label="Features">
-                <span class="backend-pill backend-pill--wp">Job board</span>
-                <span class="backend-pill backend-pill--wp">Clients</span>
-                <span class="backend-pill backend-pill--wp">Invoices</span>
-                <span class="backend-pill backend-pill--wp">Search</span>
+                <span class="backend-pill backend-pill--wp">WebGL</span>
+                <span class="backend-pill backend-pill--wp">Game loop</span>
+                <span class="backend-pill backend-pill--wp">Score API</span>
             </div>
             <div class="project-card__stack" aria-label="Tech stack">
-                <span class="stack-pill stack-pill--wp">Divi</span>
-                <span class="stack-pill stack-pill--wp">WordPress</span>
-                <span class="stack-pill stack-pill--wp">PHP</span>
+                <span class="stack-pill stack-pill--wp">JavaScript</span>
+                <span class="stack-pill stack-pill--wp">Three.js</span>
+                <span class="stack-pill stack-pill--wp">ASP.NET Core</span>
             </div>
         </article>
-        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="1" data-category="wordpress webdesign">
+        <article class="project-card-modern project-card--wordpress" data-project="1" data-category="game fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">2</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">DIVI</span> WordPress</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">JavaScript</span>
             </div>
-            <h2 class="project-card__title">Oak and Ember</h2>
+            <h2 class="project-card__title">Aurora</h2>
             <div class="project-card__preview project-card__preview--wp">
-                <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-lifestyle project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="OakEmberDemo" class="project-preview__img-link" title="Open Oak and Ember demo">
-                        <img src="~/images/wordpress/oak-ember-card.jpg" asp-append-version="true" alt="Oak and Ember WordPress restaurant" class="wp-preview__img" />
-                        <div class="wp-preview__overlay">
-                            <span class="wp-preview__domain">oakandember.demo</span>
-                            <div class="wp-dots"><span></span><span></span><span></span></div>
-                        </div>
-                    </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="OakEmberDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-lifestyle aurora-live">
+                    <iframe src="/Home/AuroraDemo?card=1" title="Aurora live match" loading="lazy" tabindex="-1"></iframe>
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open Aurora demo" href="/Home/DemoFrame/AuroraDemo"></a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/AuroraDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
-            <p class="project-card__summary">Divi page for a dining room.</p>
-            <p class="project-card__desc">A WordPress page built in Divi. A fullwidth header, a three-column menu row, and a contact form module for the reservation.</p>
-            <div class="project-card__backend" aria-label="Features">
-                <span class="backend-pill backend-pill--wp">Fullwidth Header</span>
-                <span class="backend-pill backend-pill--wp">Menu</span>
-                <span class="backend-pill backend-pill--wp">Contact Form</span>
+            <p class="project-card__summary">A TikTok LIVE match, steered by comments.</p>
+            <p class="project-card__desc">Viewers join a side and take control from chat. A comment of !a or !b, or a gift, fires a shot. Score, territory, and health move with every hit until one side wins.</p>
+            <div class="project-card__backend" aria-label="What it includes">
+                <span class="backend-pill backend-pill--wp">TikTok Live connector</span>
+                <span class="backend-pill backend-pill--wp">Gift events</span>
+                <span class="backend-pill backend-pill--wp">Chat commands</span>
+                <span class="backend-pill backend-pill--wp">WebSocket sync</span>
             </div>
             <div class="project-card__stack" aria-label="Tech stack">
-                <span class="stack-pill stack-pill--wp">Divi</span>
-                <span class="stack-pill stack-pill--wp">WordPress</span>
-                <span class="stack-pill stack-pill--wp">PHP</span>
+                <span class="stack-pill stack-pill--wp">React</span>
+                <span class="stack-pill stack-pill--wp">Pixi.js</span>
+                <span class="stack-pill stack-pill--wp">TypeScript</span>
+                <span class="stack-pill stack-pill--wp">Node.js</span>
+                <span class="stack-pill stack-pill--wp">WebSocket</span>
             </div>
         </article>
-        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="2" data-category="wordpress webdesign">
+
+        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="2" data-category="fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">3</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">DIVI</span> WordPress</span>
-            </div>
-            <h2 class="project-card__title">Linden Homes</h2>
-            <div class="project-card__preview project-card__preview--wp">
-                <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-consult project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="LindenHomesDemo" class="project-preview__img-link" title="Open Linden Homes demo">
-                        <img src="~/images/wordpress/linden-hero.jpg" asp-append-version="true" alt="Linden Homes house" class="wp-preview__img" />
-                        <div class="wp-preview__overlay">
-                            <span class="wp-preview__domain">lindenhomes.demo</span>
-                            <div class="wp-dots"><span></span><span></span><span></span></div>
-                        </div>
-                    </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="LindenHomesDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
-                </div>
-            </div>
-            <p class="project-card__summary">Divi listings for local homes.</p>
-            <p class="project-card__desc">A WordPress page built in Divi. A fullwidth header and a row of blurb modules. Visitors filter the homes by town.</p>
-            <div class="project-card__backend" aria-label="Features">
-                <span class="backend-pill backend-pill--wp">Fullwidth Header</span>
-                <span class="backend-pill backend-pill--wp">Blurb</span>
-                <span class="backend-pill backend-pill--wp">Town filter</span>
-            </div>
-            <div class="project-card__stack" aria-label="Tech stack">
-                <span class="stack-pill stack-pill--wp">Divi</span>
-                <span class="stack-pill stack-pill--wp">WordPress</span>
-                <span class="stack-pill stack-pill--wp">PHP</span>
-            </div>
-        </article>
-        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="3" data-category="fullstack">
-            <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">4</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">SDE</span> Experimentation</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">HTML / JS</span>
             </div>
             <h2 class="project-card__title">ExperimentFlow</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-lifestyle project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="ExperimentFlowDemo" class="project-preview__img-link" title="Open ExperimentFlow demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open ExperimentFlow demo" href="/Home/DemoFrame/ExperimentFlowDemo">
                         <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85" alt="ExperimentFlow experimentation dashboard" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">experimentflow.app</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="ExperimentFlowDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/ExperimentFlowDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">A/B experiments · local event stream.</p>
@@ -130,58 +112,146 @@
             </div>
         </article>
 
-        <article class="project-card-modern project-card--wordpress" data-project="4" data-category="game fullstack">
+        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="24" data-category="fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">5</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">LIVE</span> TikTok game</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">React</span>
             </div>
-            <h2 class="project-card__title">Aurora</h2>
+            <h2 class="project-card__title">Nook</h2>
             <div class="project-card__preview project-card__preview--wp">
-                <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-lifestyle project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="AuroraDemo" class="project-preview__img-link" title="Open Aurora demo">
-                        <img src="~/images/aurora/poster-scene.jpg" asp-append-version="true" alt="Aurora TikTok live game" class="wp-preview__img" loading="lazy" />
-                        <div class="wp-preview__overlay">
-                            <span class="wp-preview__domain">aurora.live</span>
-                            <div class="wp-dots"><span></span><span></span><span></span></div>
-                        </div>
-                    </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="AuroraDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-consult project-preview__frame-wrap--wp-img nook-live">
+                    <iframe src="/Home/NookDemo?card=1" title="Nook React preview" loading="lazy" tabindex="-1"></iframe>
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open Nook demo" href="/Home/DemoFrame/NookDemo"></a>
+                    <div class="wp-preview__overlay">
+                        <span class="wp-preview__domain">nook.app</span>
+                        <div class="wp-dots"><span></span><span></span><span></span></div>
+                    </div>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/NookDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
-            <p class="project-card__summary">Viewers play from the TikTok live.</p>
-            <p class="project-card__desc">Gift events and chat commands drive the match. The client renders the game and interface. A WebSocket bridge keeps the live and the match in sync.</p>
-            <div class="project-card__backend" aria-label="What it includes">
-                <span class="backend-pill backend-pill--wp">TikTok Live connector</span>
-                <span class="backend-pill backend-pill--wp">Gift events</span>
-                <span class="backend-pill backend-pill--wp">Chat commands</span>
-                <span class="backend-pill backend-pill--wp">WebSocket sync</span>
+            <p class="project-card__summary">A shelf of React components. The count is state.</p>
+            <p class="project-card__desc">Each piece is a component. Adding or removing one updates the list with setState, and the shelf and the count render from that list.</p>
+            <div class="project-card__backend" aria-label="Features">
+                <span class="backend-pill backend-pill--wp">Components</span>
+                <span class="backend-pill backend-pill--wp">setState</span>
+                <span class="backend-pill backend-pill--wp">Derived count</span>
             </div>
             <div class="project-card__stack" aria-label="Tech stack">
                 <span class="stack-pill stack-pill--wp">React</span>
-                <span class="stack-pill stack-pill--wp">Pixi.js</span>
-                <span class="stack-pill stack-pill--wp">TypeScript</span>
-                <span class="stack-pill stack-pill--wp">Node.js</span>
-                <span class="stack-pill stack-pill--wp">WebSocket</span>
+                <span class="stack-pill stack-pill--wp">JavaScript</span>
             </div>
         </article>
 
-        <!-- 01 NurtureWell -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-wellness" data-project="5" data-category="wordpress webdesign wellness">
+        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="3" data-category="fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">6</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">WP</span> Wellness</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">Divi / PHP</span>
+            </div>
+            <h2 class="project-card__title">Fieldbook</h2>
+            <div class="project-card__preview project-card__preview--wp">
+                <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-consult project-preview__frame-wrap--wp-img">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open Fieldbook demo" href="/Home/DemoFrame/FieldbookDemo">
+                        <img src="/images/php/fieldbook-card.jpg?v=EfL6THUsMjD2v8dtb44WqeLVTwbEwpPUw02zhUmeiVM" alt="Fieldbook PHP job desk" class="wp-preview__img" />
+                        <div class="wp-preview__overlay">
+                            <span class="wp-preview__domain">fieldbook.demo</span>
+                            <div class="wp-dots"><span></span><span></span><span></span></div>
+                        </div>
+                    </a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/FieldbookDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
+                </div>
+            </div>
+            <p class="project-card__summary">A studio desk for jobs, clients, and invoices.</p>
+            <p class="project-card__desc">Built with Divi. Search the board, filter by status, and add, edit, or delete a job, a client, or an invoice.</p>
+            <div class="project-card__backend" aria-label="Features">
+                <span class="backend-pill backend-pill--wp">Job board</span>
+                <span class="backend-pill backend-pill--wp">Clients</span>
+                <span class="backend-pill backend-pill--wp">Invoices</span>
+                <span class="backend-pill backend-pill--wp">Search</span>
+            </div>
+            <div class="project-card__stack" aria-label="Tech stack">
+                <span class="stack-pill stack-pill--wp">Divi</span>
+                <span class="stack-pill stack-pill--wp">WordPress</span>
+                <span class="stack-pill stack-pill--wp">PHP</span>
+            </div>
+        </article>
+        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="4" data-category="wordpress webdesign">
+            <div class="project-card__head">
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">Divi / PHP</span>
+            </div>
+            <h2 class="project-card__title">Oak and Ember</h2>
+            <div class="project-card__preview project-card__preview--wp">
+                <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-lifestyle project-preview__frame-wrap--wp-img">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open Oak and Ember demo" href="/Home/DemoFrame/OakEmberDemo">
+                        <img src="/images/wordpress/oak-ember-card.jpg?v=Uv8MWd8Va3xNU3eRBUbpt2v1-FK9scaq_d4myl2xewU" alt="Oak and Ember WordPress restaurant" class="wp-preview__img" />
+                        <div class="wp-preview__overlay">
+                            <span class="wp-preview__domain">oakandember.demo</span>
+                            <div class="wp-dots"><span></span><span></span><span></span></div>
+                        </div>
+                    </a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/OakEmberDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
+                </div>
+            </div>
+            <p class="project-card__summary">Divi page for a dining room.</p>
+            <p class="project-card__desc">A WordPress page built in Divi. A fullwidth header, a three-column menu row, and a contact form module for the reservation.</p>
+            <div class="project-card__backend" aria-label="Features">
+                <span class="backend-pill backend-pill--wp">Fullwidth Header</span>
+                <span class="backend-pill backend-pill--wp">Menu</span>
+                <span class="backend-pill backend-pill--wp">Contact Form</span>
+            </div>
+            <div class="project-card__stack" aria-label="Tech stack">
+                <span class="stack-pill stack-pill--wp">Divi</span>
+                <span class="stack-pill stack-pill--wp">WordPress</span>
+                <span class="stack-pill stack-pill--wp">PHP</span>
+            </div>
+        </article>
+        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="5" data-category="wordpress webdesign">
+            <div class="project-card__head">
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">Divi / PHP</span>
+            </div>
+            <h2 class="project-card__title">Linden Homes</h2>
+            <div class="project-card__preview project-card__preview--wp">
+                <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-consult project-preview__frame-wrap--wp-img">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open Linden Homes demo" href="/Home/DemoFrame/LindenHomesDemo">
+                        <img src="/images/wordpress/linden-hero.jpg?v=jeIjiGzyfBJ4A0keoLuMTsDDSHEI7GkYyZPJ0jUAhiQ" alt="Linden Homes house" class="wp-preview__img" />
+                        <div class="wp-preview__overlay">
+                            <span class="wp-preview__domain">lindenhomes.demo</span>
+                            <div class="wp-dots"><span></span><span></span><span></span></div>
+                        </div>
+                    </a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/LindenHomesDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
+                </div>
+            </div>
+            <p class="project-card__summary">Divi listings for local homes.</p>
+            <p class="project-card__desc">A WordPress page built in Divi. A fullwidth header and a row of blurb modules. Visitors filter the homes by town.</p>
+            <div class="project-card__backend" aria-label="Features">
+                <span class="backend-pill backend-pill--wp">Fullwidth Header</span>
+                <span class="backend-pill backend-pill--wp">Blurb</span>
+                <span class="backend-pill backend-pill--wp">Town filter</span>
+            </div>
+            <div class="project-card__stack" aria-label="Tech stack">
+                <span class="stack-pill stack-pill--wp">Divi</span>
+                <span class="stack-pill stack-pill--wp">WordPress</span>
+                <span class="stack-pill stack-pill--wp">PHP</span>
+            </div>
+        </article>
+        <article class="project-card-modern project-card--wordpress project-card--wp-wellness" data-project="6" data-category="wordpress webdesign wellness">
+            <div class="project-card__head">
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">WooCommerce</span>
             </div>
             <h2 class="project-card__title">NurtureWell</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-wellness project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="WPWellnessDemo" class="project-preview__img-link" title="Open NurtureWell WordPress Demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open NurtureWell WordPress Demo" href="/Home/DemoFrame/WPWellnessDemo">
                         <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=85" alt="NurtureWell WordPress wellness theme preview" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">nurturewell.studio</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="WPWellnessDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/WPWellnessDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">Wellness WordPress · Full Pro Features</p>
@@ -205,22 +275,22 @@
         </article>
 
         <!-- 02 WanderLens -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="6" data-category="wordpress webdesign content">
+        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="7" data-category="wordpress webdesign content">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">7</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">WP</span> Magazine</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">Gutenberg</span>
             </div>
             <h2 class="project-card__title">WanderLens</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-lifestyle project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="WPLifestyleDemo" class="project-preview__img-link" title="Open WanderLens WordPress Demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open WanderLens WordPress Demo" href="/Home/DemoFrame/WPLifestyleDemo">
                         <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="WanderLens WordPress blog theme preview" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">wanderlens.blog</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="WPLifestyleDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/WPLifestyleDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">Editorial WordPress · Full Pro Features</p>
@@ -244,22 +314,22 @@
         </article>
 
         <!-- 03 ConsultPro -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="7" data-category="wordpress webdesign">
+        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="8" data-category="wordpress webdesign">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">8</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">WP</span> Business Theme</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">PHP / CPT</span>
             </div>
             <h2 class="project-card__title">ConsultPro</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-consult project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="WPBusinessDemo" class="project-preview__img-link" title="Open ConsultPro WordPress Demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open ConsultPro WordPress Demo" href="/Home/DemoFrame/WPBusinessDemo">
                         <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=900&q=85" alt="ConsultPro WordPress business theme preview" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">consultpro.theme</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="WPBusinessDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/WPBusinessDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">Corporate WordPress · Full Pro Features</p>
@@ -284,22 +354,22 @@
         </article>
 
         <!-- 04 By Alisa Khru gallery — same card pattern as other WP demos -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="8" data-category="wordpress webdesign design marketing fullstack">
+        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="9" data-category="wordpress webdesign design marketing fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">9</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">WP</span> Gallery Demo</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">CSS / JS</span>
             </div>
             <h2 class="project-card__title">Alisa Khru Gallery</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-lifestyle project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="ArtStudioDemo" class="project-preview__img-link" title="Open Alisa Khru Gallery demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open Alisa Khru Gallery demo" href="/Home/DemoFrame/ArtStudioDemo">
                         <img src="/images/alisa-gallery/card-preview.jpg" alt="Alisa Khru Gallery — monochrome catalogue preview" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">alisakhru.gallery</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="ArtStudioDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/ArtStudioDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">Monochrome catalogue · sparse nav.</p>
@@ -319,22 +389,49 @@
         </article>
 
         <!-- 05 LUXE SPIRITS -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="9" data-category="ecommerce fullstack marketing design">
+        <article class="project-card-modern project-card--wordpress project-card--playzone" data-project="10" data-category="game fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">10</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">ECOM</span> E-Commerce Demo</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">WebGL</span>
+            </div>
+            <h2 class="project-card__title">Labyrinth</h2>
+            <div class="project-card__preview project-card__preview--wp">
+                <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-lifestyle pz-live">
+                    <iframe src="/PlayZone/Maze?card=1" title="Maze preview" loading="lazy" tabindex="-1"></iframe>
+                    <a href="/PlayZone/Maze" class="project-preview__img-link" title="Play Labyrinth"></a>
+                    <a href="/PlayZone/Maze" class="preview-cta preview-cta--wp">Play</a>
+                </div>
+            </div>
+            <p class="project-card__summary">3D Labyrinth. Time on the clock is the score.</p>
+            <p class="project-card__desc">Procedural grid in Three.js, drawn with WebGL. Delta-time movement, wall collision, keyboard and touch. The finish time is written to MongoDB.</p>
+            <div class="project-card__backend" aria-label="Backend highlights">
+                <span class="backend-pill backend-pill--wp">3D scene</span>
+                <span class="backend-pill backend-pill--wp">Collision</span>
+                <span class="backend-pill backend-pill--wp">MongoDB</span>
+            </div>
+            <div class="project-card__stack" aria-label="Tech stack">
+                <span class="stack-pill stack-pill--wp">Three.js</span>
+                <span class="stack-pill stack-pill--wp">WebGL</span>
+                <span class="stack-pill stack-pill--wp">ASP.NET Core</span>
+            </div>
+        </article>
+
+        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="11" data-category="ecommerce fullstack marketing design">
+            <div class="project-card__head">
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">HTML / JS</span>
             </div>
             <h2 class="project-card__title">LUXE SPIRITS</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-consult project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="LiquorStoreDemo" class="project-preview__img-link" title="Open LUXE SPIRITS demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open LUXE SPIRITS demo" href="/Home/DemoFrame/LiquorStoreDemo">
                         <img src="/images/project-liquor-og.png" alt="LUXE SPIRITS — premium alcohol e-commerce preview" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">luxespirits.demo</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="LiquorStoreDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/LiquorStoreDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">Premium alcohol e-commerce.</p>
@@ -354,22 +451,22 @@
         </article>
 
         <!-- 06 Sweet Delights Bakery -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="10" data-category="ecommerce fullstack marketing design">
+        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="12" data-category="ecommerce fullstack marketing design">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">11</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">ECOM</span> E-Commerce Demo</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">HTML / JS</span>
             </div>
             <h2 class="project-card__title">Sweet Delights Bakery</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-lifestyle project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="CakeShopDemo" class="project-preview__img-link" title="Open Sweet Delights Bakery demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open Sweet Delights Bakery demo" href="/Home/DemoFrame/CakeShopDemo">
                         <img src="/images/project-cake-og.png" alt="Sweet Delights Bakery — e-commerce preview" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">sweetdelights.demo</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="CakeShopDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/CakeShopDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">Bakery e-commerce demo.</p>
@@ -389,22 +486,22 @@
         </article>
 
         <!-- 07 FitHub CRM -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-consult project-card--gym" data-project="11" data-category="crm fullstack">
+        <article class="project-card-modern project-card--wordpress project-card--wp-consult project-card--gym" data-project="13" data-category="crm fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">12</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">CRM</span> Full Dashboard</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">CRM / JS</span>
             </div>
             <h2 class="project-card__title">FitHub CRM</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-consult project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="GymCrmDemo" class="project-preview__img-link" title="Open FitHub CRM Demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open FitHub CRM Demo" href="/Home/DemoFrame/GymCrmDemo">
                         <img src="/images/project-crm-og.png" alt="FitHub CRM — Gym Management System" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">fithub.crm</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="GymCrmDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/GymCrmDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">Gym membership CRM.</p>
@@ -423,22 +520,22 @@
         </article>
 
         <!-- 08 Event landing -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="12" data-category="marketing design fullstack">
+        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="14" data-category="marketing design fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">13</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">MKT</span> Landing Page</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">HTML / JS</span>
             </div>
             <h2 class="project-card__title">Event Landing Page</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--img project-preview__frame-wrap--wp-lifestyle project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="EventWebinarDemo" class="project-preview__img-link img-preview-trigger" title="Open Event Webinar Demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link img-preview-trigger" title="Open Event Webinar Demo" href="/Home/DemoFrame/EventWebinarDemo">
                         <img src="/images/project-event-og.png" alt="Event Landing Page" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">event.demo</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="EventWebinarDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/EventWebinarDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">Conversion-focused event page.</p>
@@ -457,22 +554,49 @@
         </article>
 
         <!-- 09 Brand refresh -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="13" data-category="marketing">
+        <article class="project-card-modern project-card--wordpress project-card--playzone" data-project="15" data-category="game fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">14</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">MKT</span> Case Study</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">Canvas API</span>
+            </div>
+            <h2 class="project-card__title">Grid Snake</h2>
+            <div class="project-card__preview project-card__preview--wp">
+                <div class="project-preview__frame-wrap project-preview__frame-wrap--wp-lifestyle pz-live">
+                    <iframe src="/PlayZone/Snake?card=1" title="Snake preview" loading="lazy" tabindex="-1"></iframe>
+                    <a href="/PlayZone/Snake" class="project-preview__img-link" title="Play Grid Snake"></a>
+                    <a href="/PlayZone/Snake" class="preview-cta preview-cta--wp">Play</a>
+                </div>
+            </div>
+            <p class="project-card__summary">Grid Snake. A perspective board and a fixed game loop.</p>
+            <p class="project-card__desc">Canvas renderer, fixed-tick loop, collision against walls and the tail. Keyboard and swipe. Score, level, and combo post through the REST API.</p>
+            <div class="project-card__backend" aria-label="Backend highlights">
+                <span class="backend-pill backend-pill--wp">Game loop</span>
+                <span class="backend-pill backend-pill--wp">Projection</span>
+                <span class="backend-pill backend-pill--wp">REST API</span>
+            </div>
+            <div class="project-card__stack" aria-label="Tech stack">
+                <span class="stack-pill stack-pill--wp">JavaScript</span>
+                <span class="stack-pill stack-pill--wp">Canvas</span>
+                <span class="stack-pill stack-pill--wp">ASP.NET Core</span>
+            </div>
+        </article>
+
+        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="16" data-category="marketing">
+            <div class="project-card__head">
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">HTML / CSS</span>
             </div>
             <h2 class="project-card__title">Brand Refresh Case Study</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--img project-preview__frame-wrap--wp-lifestyle project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="BrandRefreshDemo" class="project-preview__img-link img-preview-trigger" title="Open Brand Refresh Demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link img-preview-trigger" title="Open Brand Refresh Demo" href="/Home/DemoFrame/BrandRefreshDemo">
                         <img src="/images/project-brand-og.png" alt="Brand Refresh Case Study" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">brand.demo</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="BrandRefreshDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/BrandRefreshDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">Before/after brand transformation.</p>
@@ -490,22 +614,22 @@
         </article>
 
         <!-- 10 Ad creative -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="14" data-category="marketing">
+        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="17" data-category="marketing">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">15</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">MKT</span> Display Ads</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">HTML / CSS</span>
             </div>
             <h2 class="project-card__title">Ad Creative / Banner Set</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--img project-preview__frame-wrap--wp-lifestyle project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="AdCreativeDemo" class="project-preview__img-link img-preview-trigger" title="Open Ad Creative Demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link img-preview-trigger" title="Open Ad Creative Demo" href="/Home/DemoFrame/AdCreativeDemo">
                         <img src="/images/project-ads.png" alt="Ad Creative / Banner Set" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">ads.demo</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="AdCreativeDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/AdCreativeDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">Responsive display ad variants.</p>
@@ -523,10 +647,10 @@
         </article>
 
         <!-- 11 MARKAGE -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="15" data-category="webdesign fullstack marketing">
+        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="18" data-category="webdesign fullstack marketing">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">16</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">WEB</span> Web Design</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">Liquid</span>
             </div>
             <h2 class="project-card__title">MARKAGE — Plan Features</h2>
             <div class="project-card__preview project-card__preview--wp">
@@ -555,103 +679,11 @@
             </div>
         </article>
 
-        <!-- 12 Snake -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-wellness" data-project="16" data-category="game fullstack">
-            <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">17</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">GAME</span> Interactive Web Game</span>
-            </div>
-            <h2 class="project-card__title">PlayZone — Snake Game</h2>
-            <div class="project-card__preview project-card__preview--wp project-card__preview--game">
-                <div class="project-preview__frame-wrap project-preview__frame-wrap--snake">
-                    <a href="/PlayZone/Snake" class="game-preview-link" title="Play Snake">
-                        <div class="snake-preview-scene">
-                            <div class="snake-preview__grid"></div>
-                            <div class="snake-preview__body">
-                                <div class="snake-segment snake-head"></div>
-                                <div class="snake-segment"></div>
-                                <div class="snake-segment"></div>
-                                <div class="snake-segment"></div>
-                                <div class="snake-segment"></div>
-                                <div class="snake-segment"></div>
-                                <div class="snake-segment"></div>
-                            </div>
-                            <div class="snake-preview__food"></div>
-                            <div class="snake-preview__score">Score: 70</div>
-                        </div>
-                    </a>
-                    <a href="/PlayZone/Snake" class="preview-cta preview-cta--wp"><i class="fas fa-play"></i> Play now</a>
-                </div>
-            </div>
-            <p class="project-card__summary">Playable Snake game.</p>
-            <p class="project-card__desc">Playable Snake with leaderboard, keyboard/touch controls.</p>
-            <div class="project-card__backend" aria-label="Backend highlights">
-                <span class="backend-pill backend-pill--wp">REST API</span>
-                <span class="backend-pill backend-pill--wp">Leaderboard</span>
-                <span class="backend-pill backend-pill--wp">Score persistence</span>
-            </div>
-            <div class="project-card__stack" aria-label="Tech stack">
-                <span class="stack-pill stack-pill--wp">JavaScript</span>
-                <span class="stack-pill stack-pill--wp">Canvas</span>
-                <span class="stack-pill stack-pill--wp">ASP.NET Core</span>
-            </div>
-        </article>
-
         <!-- 13 Maze -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-wellness" data-project="17" data-category="game fullstack">
+        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="19" data-category="ecommerce webdesign fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">18</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">GAME</span> 3D Web Game</span>
-            </div>
-            <h2 class="project-card__title">PlayZone — 3D Horror</h2>
-            <div class="project-card__preview project-card__preview--wp project-card__preview--game">
-                <div class="project-preview__frame-wrap project-preview__frame-wrap--maze">
-                    <a href="/PlayZone/Maze" class="game-preview-link" title="Play 3D Maze">
-                        <div class="maze-preview-scene">
-                            <div class="maze-preview__3d">
-                                <div class="maze-wall h" style="top: 0; left: 0;"></div>
-                                <div class="maze-wall h" style="top: 0; left: 55px;"></div>
-                                <div class="maze-wall h" style="top: 0; left: 110px;"></div>
-                                <div class="maze-wall v" style="top: 0; left: 0;"></div>
-                                <div class="maze-wall v" style="top: 45px; left: 35px;"></div>
-                                <div class="maze-wall h" style="top: 45px; left: 70px;"></div>
-                                <div class="maze-wall v" style="top: 90px; left: 15px;"></div>
-                                <div class="maze-wall h" style="top: 90px; left: 55px;"></div>
-                                <div class="maze-wall v" style="top: 0; right: 0;"></div>
-                                <div class="maze-wall h" style="bottom: 0; left: 0;"></div>
-                                <div class="maze-wall h" style="bottom: 0; left: 55px;"></div>
-                                <div class="maze-wall h" style="bottom: 0; right: 0;"></div>
-                                <div class="maze-preview__player"></div>
-                                <div class="maze-preview__goal"></div>
-                            </div>
-                            <div class="maze-preview__hud">
-                                <span class="maze-hud__time">00:42</span>
-                                <span class="maze-hud__label">First-Person 3D</span>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="/PlayZone/Maze" class="preview-cta preview-cta--wp"><i class="fas fa-play"></i> Play now</a>
-                </div>
-            </div>
-            <p class="project-card__summary">3D horror maze game.</p>
-            <p class="project-card__desc">3D maze with Three.js, procedural generation, MongoDB leaderboard.</p>
-            <div class="project-card__backend" aria-label="Backend highlights">
-                <span class="backend-pill backend-pill--wp">Three.js</span>
-                <span class="backend-pill backend-pill--wp">Procedural</span>
-                <span class="backend-pill backend-pill--wp">MongoDB</span>
-            </div>
-            <div class="project-card__stack" aria-label="Tech stack">
-                <span class="stack-pill stack-pill--wp">Three.js</span>
-                <span class="stack-pill stack-pill--wp">WebGL</span>
-                <span class="stack-pill stack-pill--wp">ASP.NET Core</span>
-            </div>
-        </article>
-
-        <!-- 14 KHRUS -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="18" data-category="ecommerce webdesign fullstack">
-            <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">19</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">ECOM</span> Web Design</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">Liquid / JS</span>
             </div>
             <h2 class="project-card__title">KHRUS — Web Design</h2>
             <div class="project-card__preview project-card__preview--wp">
@@ -682,10 +714,10 @@
 
 
         <!-- 15 Content creation -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="19" data-category="design marketing">
+        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle" data-project="20" data-category="design marketing">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">20</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">DESIGN</span> Content Creation</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">Photoshop</span>
             </div>
             <h2 class="project-card__title">Content Creation</h2>
             <div class="project-card__preview project-card__preview--wp">
@@ -715,15 +747,15 @@
         </article>
 
         <!-- 16 Valentine -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle project-card--valentine" data-project="20" data-category="design fullstack interactive">
+        <article class="project-card-modern project-card--wordpress project-card--wp-lifestyle project-card--valentine" data-project="21" data-category="design fullstack interactive">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">21</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">FUN</span> Interactive</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">JavaScript</span>
             </div>
             <h2 class="project-card__title">Will You Be My Valentine?</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--valentine">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="ValentineDemo" class="project-preview__img-link valentine-preview-trigger" title="Open Valentine Demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link valentine-preview-trigger" title="Open Valentine Demo" href="/Home/DemoFrame/ValentineDemo">
                         <div class="valentine-preview-scene">
                             <div class="valentine-preview__bg"></div>
                             <div class="valentine-preview__content">
@@ -739,7 +771,7 @@
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="ValentineDemo" class="preview-cta preview-cta--wp"><i class="fas fa-heart"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/ValentineDemo"><i class="fas fa-heart"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">Kawaii interactive Valentine.</p>
@@ -758,22 +790,22 @@
         </article>
 
         <!-- 17 SKYBRIDGE IT SOLUTIONS -->
-        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="21" data-category="fullstack webdesign b2b consulting">
+        <article class="project-card-modern project-card--wordpress project-card--wp-consult" data-project="22" data-category="fullstack webdesign b2b consulting">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">22</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">B2B</span> Landing Page</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">HTML / CSS</span>
             </div>
             <h2 class="project-card__title">SkyBridge IT Solutions</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--img project-preview__frame-wrap--wp-consult project-preview__frame-wrap--wp-img">
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="SkyBridgeITDemo" class="project-preview__img-link" title="Open SkyBridge IT Solutions Demo">
+                    <a target="_blank" rel="noopener" class="project-preview__img-link" title="Open SkyBridge IT Solutions Demo" href="/Home/DemoFrame/SkyBridgeITDemo">
                         <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85" alt="SkyBridge IT Solutions — B2B IT Consulting & Cloud" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">skybridgeit.ca</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>
                         </div>
                     </a>
-                    <a asp-controller="Home" asp-action="DemoFrame" target="_blank" rel="noopener" asp-route-name="SkyBridgeITDemo" class="preview-cta preview-cta--wp"><i class="fas fa-arrow-right"></i> Open demo</a>
+                    <a target="_blank" rel="noopener" class="preview-cta preview-cta--wp" href="/Home/DemoFrame/SkyBridgeITDemo"><i class="fas fa-arrow-right"></i> Open demo</a>
                 </div>
             </div>
             <p class="project-card__summary">B2B IT consulting & cloud landing.</p>
@@ -796,14 +828,14 @@
         <!-- 19 ONE80 Revolution -->
         <article class="project-card-modern project-card--wordpress project-card--wp-consult" id="project-one80" data-project="23" data-category="ecommerce shopify webdesign marketing fullstack">
             <div class="project-card__head">
-                <span class="project-card__num" aria-hidden="true">23</span>
-                <span class="project-card__meta"><span class="wp-meta-badge">ECOM</span> Shopify Store</span>
+                <span class="project-card__status"><i></i>Online</span>
+                <span class="project-card__meta">Liquid / JS</span>
             </div>
             <h2 class="project-card__title">ONE80 Revolution</h2>
             <div class="project-card__preview project-card__preview--wp">
                 <div class="project-preview__frame-wrap project-preview__frame-wrap--img project-preview__frame-wrap--wp-consult project-preview__frame-wrap--wp-img">
                     <a href="https://www.one80revolution.com/" class="project-preview__img-link img-preview-trigger" target="_blank" rel="noopener" title="Open ONE80 Revolution">
-                        <img src="~/images/one80/card-preview.png" alt="ONE80 Revolution — smart hydration Shopify storefront" class="wp-preview__img" loading="lazy" asp-append-version="true" />
+                        <img src="/images/one80/card-preview.png?v=PyZwmZGn7apuePIaRoA9A_TbkdWueWj9FvRqBO_ZlnA" alt="ONE80 Revolution — smart hydration Shopify storefront" class="wp-preview__img" loading="lazy" />
                         <div class="wp-preview__overlay">
                             <span class="wp-preview__domain">one80revolution.com</span>
                             <div class="wp-dots"><span></span><span></span><span></span></div>

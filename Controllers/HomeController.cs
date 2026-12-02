@@ -73,6 +73,7 @@ public class HomeController : Controller
     public IActionResult SkyBridgeITDemo() => View();
     public IActionResult AuroraDemo() => View();
     public IActionResult ExperimentFlowDemo() => View();
+    public IActionResult NookDemo() => View();
     public IActionResult FieldbookDemo() => View();
     public IActionResult OakEmberDemo() => View();
     public IActionResult LindenHomesDemo() => View();
@@ -96,6 +97,7 @@ public class HomeController : Controller
         ["SkyBridgeITDemo"] = new("SkyBridge IT Solutions", "skybridgeit.demo - IT Consulting"),
         ["AuroraDemo"] = new("Aurora — TikTok live game", "aurora.live - TikTok live game"),
         ["ExperimentFlowDemo"] = new("ExperimentFlow — Experimentation platform", "experimentflow.app - A/B experiments"),
+        ["NookDemo"] = new("Nook — React shelf", "nook.app - React components"),
         ["FieldbookDemo"] = new("Fieldbook — Divi", "fieldbook.demo - Divi job desk"),
         ["OakEmberDemo"] = new("Oak and Ember — Divi", "oakandember.demo - Divi restaurant"),
         ["LindenHomesDemo"] = new("Linden Homes — Divi", "lindenhomes.demo - Divi listings"),
